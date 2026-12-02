@@ -11,36 +11,36 @@
     margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
     color: #eff5f1; background: radial-gradient(ellipse at 50% 20%, #263438 0, #151e22 56%, #0b1115 100%);
   }
-  .game { width: min(100%, 980px, calc(100vh - 150px)); container-type: inline-size; }
+  .game { width: min(100%, 980px, calc(100vh - 180px)); container-type: inline-size; }
   header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 2px 12px; }
   h1 { margin: 0; color: #f3f7f5; font-size: clamp(20px, 4vw, 29px); letter-spacing: -.04em; text-shadow: 0 2px 22px #82d9c533; }
   .eyebrow { color: #91b9ae; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
   .scoreline { color: #b6c8c0; font-size: 13px; white-space: nowrap; }
   .header-actions { display: flex; align-items: center; gap: 12px; }
   .pause-button { padding: 8px 13px; border: 1px solid #45645c; border-radius: 8px; background: #1b2b2b; color: #e8f2ee; font: 750 12px Inter, ui-sans-serif, system-ui; cursor: pointer; }
-  .pause-button:hover, .pause-button:focus-visible { border-color: #83d8c4; background: #203b39; outline: 2px solid #83d8c444; outline-offset: 2px; }
+  .pause-button:hover, .pause-button:focus-visible { border-color: #83d8c4; background: #203b39; outline: 2px solid #83d8c4; outline-offset: 2px; }
   .board { position: relative; overflow: hidden; border: 1px solid #56766d; border-radius: 19px; background: #182722; box-shadow: 0 24px 80px #0008, 0 0 32px #83d8c414; }
   canvas { display: block; width: 100%; aspect-ratio: 760 / 700; }
   .status {
-    display: flex; width: 100%; height: 36px; align-items: center; justify-content: center;
+    display: flex; width: 100%; min-height: 36px; align-items: center; justify-content: center;
     overflow: hidden; margin: 0 0 8px; padding: 6px 14px; border: 1px solid #45665d;
     border-radius: 10px; background: linear-gradient(110deg, #14221fea, #1a2e2bed);
-    color: #eff7f3; font-size: clamp(11px, 1.4vw, 14px); font-weight: 650;
-    line-height: 1.2; text-align: center; white-space: nowrap; text-overflow: ellipsis;
+    color: #eff7f3; font-size: clamp(12px, 1.4vw, 14px); font-weight: 650;
+    line-height: 1.35; text-align: center; white-space: normal; overflow-wrap: anywhere;
     box-shadow: 0 5px 18px #0003;
   }
   .below { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 13px; background: linear-gradient(110deg, #182720, #141f20); }
-  .controls { min-width: 0; color: #b3c5bf; font-size: 11px; text-align: left; line-height: 1.6; }
+  .controls { min-width: 0; color: #b3c5bf; font-size: 12px; text-align: left; line-height: 1.5; }
   kbd { padding: 2px 5px; border: 1px solid #49635d; border-radius: 4px; background: #1d2c2d; color: #eff6f2; font: inherit; }
   .shot-clock { min-width: 76px; padding: 5px 9px; border: 1px solid #625344; border-radius: 8px; background: linear-gradient(145deg, #111719, #1c2221); text-align: center; box-shadow: inset 0 0 9px #111, 0 3px 12px #0003; }
-  .shot-clock span { display: block; color: #c08a50; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
-  .shot-clock strong { color: #ffb15a; font: 800 24px/1 Inter, ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px #ffae5544; }
-  .court-clock { position: absolute; z-index: 3; top: 8px; right: 8px; left: auto; min-width: 74px; padding: 4px 7px 5px; transform: none; pointer-events: none; border-radius: 10px; }
-  .court-clock span { font-size: 8px; line-height: 1.2; }
-  .court-clock strong { font-size: 21px; line-height: 1.05; }
+  .shot-clock span { display: block; color: #b98d60; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .shot-clock strong { color: #e5a060; font: 800 24px/1 Inter, ui-sans-serif, system-ui; font-variant-numeric: tabular-nums; }
+  .court-clock { position: absolute; z-index: 3; top: 8px; right: 8px; left: auto; min-width: 74px; padding: 4px 7px 5px; transform: none; pointer-events: none; border-color: #87504b; border-radius: 10px; background: linear-gradient(145deg, #291a1a, #392222); box-shadow: inset 0 0 7px #160d0d, 0 3px 12px #0005; }
+  .court-clock span { color: #e0a09a; font-size: 10px; line-height: 1.2; }
+  .court-clock strong { color: #e8756d; font-size: 21px; line-height: 1.05; }
   .board.shooting .court-clock { top: 8px; right: 8px; left: auto; }
   .backcourt-clock span { color: #8bc7ba; }
-  .backcourt-clock strong { color: #a9ead8; text-shadow: 0 0 7px #83d8c455; }
+  .backcourt-clock strong { color: #8bcdb9; }
   .menu-overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; background: #08100ee8; backdrop-filter: blur(7px); }
   .menu-overlay[hidden], .menu-panel[hidden] { display: none; }
   .menu-card { width: min(100%, 760px); max-height: min(90vh, 820px); overflow: auto; padding: clamp(22px, 5vw, 42px); border: 1px solid #6b8970; border-radius: 22px; background: radial-gradient(ellipse at 90% 0, #354d37 0, transparent 38%), linear-gradient(145deg, #1d3025, #101916); box-shadow: 0 26px 90px #000b; }
@@ -49,23 +49,24 @@
   .menu-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .menu-button { min-width: 150px; padding: 12px 18px; border: 1px solid #5d8a7c; border-radius: 9px; background: #24534a; color: #f2f7f5; font: 750 14px Inter, ui-sans-serif, system-ui; cursor: pointer; }
   .menu-button:hover, .menu-button:focus-visible { background: #2e6a5e; outline: 2px solid #83d8c4; outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .menu-button.secondary { background: #1a2720; }
   .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 18px 0; }
   .role-card { --role-accent: #b8ed91; position: relative; overflow: hidden; min-height: 118px; padding: 15px; border: 1px solid #435847; border-radius: 12px; background: linear-gradient(145deg, #18271e, #111a15); }
   .role-card::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--role-accent); content: ""; }
-  .role-pg { --role-accent: #8de1a4; }
-  .role-sg { --role-accent: #74c7ed; }
-  .role-sf { --role-accent: #f5cf72; }
-  .role-pf { --role-accent: #d5a5f2; }
-  .role-c { --role-accent: #f0a780; }
+  .role-pg { --role-accent: #8ac99e; }
+  .role-sg { --role-accent: #72bdd0; }
+  .role-sf { --role-accent: #d5b55e; }
+  .role-pf { --role-accent: #b597cd; }
+  .role-c { --role-accent: #d39472; }
   .role-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
   .role-badge { display: grid; min-width: 34px; height: 27px; place-items: center; border: 1px solid color-mix(in srgb, var(--role-accent), transparent 55%); border-radius: 7px; background: color-mix(in srgb, var(--role-accent), transparent 89%); color: var(--role-accent); font-size: 11px; font-weight: 900; letter-spacing: .06em; }
   .role-heading strong { color: #f0f5ee; font-size: 14px; font-weight: 850; }
-  .role-card p { margin: 0; color: #b7c8bb; font-size: 12px; line-height: 1.5; }
+  .role-card p { margin: 0; color: #b7c8bb; font-size: 13px; line-height: 1.5; }
   .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .guide-card { padding: 13px 14px; border: 1px solid #394d3e; border-radius: 11px; background: #101914aa; }
-  .guide-card h3 { margin: 0 0 5px; color: #d9efce; font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
-  .guide-card p { margin: 0; color: #aebfb2; font-size: 12px; line-height: 1.55; }
+  .guide-card h3 { margin: 0 0 5px; color: #d9efce; font-size: 13px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+  .guide-card p { margin: 0; color: #aebfb2; font-size: 13px; line-height: 1.55; }
   .guide-card strong { color: #edf6e9; }
   .meter-wrap {
     display: none; position: absolute; z-index: 2; top: 60%; left: 50%; transform: translateX(-50%);
@@ -76,14 +77,14 @@
   .meter-label span:last-child { color: #f0f6ed; font-weight: 800; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
   .meter { position: relative; height: 19px; overflow: hidden; border: 1px solid #506454; border-radius: 99px; background: #263229; }
   .meter-zone { position: absolute; top: 0; bottom: 0; }
-  .meter-zone.yellow { background: #f5cf7288; border-left: 1px solid #ffe7a0; border-right: 1px solid #ffe7a0; }
-  .meter-zone.green { z-index: 1; background: #91d97add; border-left: 1px solid #d5f9a7; border-right: 1px solid #d5f9a7; }
-  .meter-needle { position: absolute; z-index: 2; top: -4px; bottom: -4px; width: 4px; border-radius: 4px; background: #fff3bd; box-shadow: 0 0 9px #fff3bd; transform: translateX(-50%); }
+  .meter-zone.yellow { background: #d4b36699; border-left: 1px solid #e8d19b; border-right: 1px solid #e8d19b; }
+  .meter-zone.green { z-index: 1; background: #82b875dd; border-left: 1px solid #b5d59b; border-right: 1px solid #b5d59b; }
+  .meter-needle { position: absolute; z-index: 2; top: -4px; bottom: -4px; width: 4px; border-radius: 4px; background: #eee2bd; box-shadow: 0 0 5px #eee2bd88; transform: translateX(-50%); }
   .meter-hint { margin-top: 7px; color: #9aada0; font-size: 12px; line-height: 1.35; }
   @media (max-width: 600px) {
     body { padding: 9px; }
     .header-actions { flex-direction: column-reverse; align-items: end; gap: 5px; }
-    .scoreline { font-size: 10px; }
+    .scoreline { font-size: 11px; }
     .guide-grid { grid-template-columns: 1fr; }
     .meter-wrap { top: 48%; width: 90%; padding: 10px 12px 12px; }
     .meter-label { font-size: 11px; }
@@ -98,14 +99,14 @@
     .game > header .eyebrow { display: none; }
     h1 { font-size: clamp(17px, 5vw, 21px); }
     .header-actions { flex-direction: row; align-items: center; justify-content: flex-end; gap: 7px; }
-    .scoreline { font-size: 10px; }
+    .scoreline { font-size: 11px; }
     .pause-button { padding: 6px 9px; font-size: 11px; }
-    .status { height: 33px; margin-bottom: 6px; padding: 5px 9px; font-size: 11px; }
+    .status { min-height: 33px; margin-bottom: 6px; padding: 5px 9px; font-size: 12px; }
     .below { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; padding: 7px 9px; }
-    .controls { font-size: 9px; line-height: 1.35; }
+    .controls { font-size: 11px; line-height: 1.45; }
     .meter-wrap { top: 48%; width: 90%; padding: 10px 12px 12px; }
     .meter-label { font-size: 11px; }
-    .meter-hint { font-size: 10px; }
+    .meter-hint { font-size: 12px; }
   }
 </style>
 </head>
@@ -114,14 +115,15 @@
   <header>
     <div><div class="eyebrow">Full-Court Attack Strategy Sim</div><h1>Simply Basketball</h1></div>
     <div class="header-actions">
-      <div class="scoreline">POSSESSION <strong id="possession">01</strong> &nbsp;·&nbsp; POINTS <strong id="score">0</strong></div>
+      <div class="scoreline">SIMULATION <strong id="simulation">01</strong> &nbsp;·&nbsp; POINTS <strong id="score">0</strong></div>
       <button class="pause-button" id="pauseButton" type="button">Pause</button>
     </div>
   </header>
-  <div class="status" id="status" aria-live="polite">TIP · Don't hog the ball—pass when the defense shifts.</div>
+  <div class="status" id="status" aria-live="off">TIP · Don't hog the ball—pass when the defense shifts.</div>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
   <section class="board" aria-label="Basketball game">
-    <canvas id="court" width="760" height="700" aria-label="Top-down basketball court"></canvas>
-    <div class="shot-clock court-clock" aria-label="24-second shot clock"><span>SHOT CLOCK</span><strong id="shotClock">24</strong></div>
+    <canvas id="court" width="760" height="700" role="img" aria-label="Basketball game court" aria-describedby="courtDescription"></canvas>
+    <div class="shot-clock court-clock" role="timer" aria-label="Shot clock"><span>SHOT CLOCK</span><strong id="shotClock">24</strong></div>
     <div class="meter-wrap" id="meterWrap">
       <div class="meter-label"><span>Release timing</span><span id="shotReadout">Set your shot</span></div>
       <div class="meter" id="meter" aria-label="Shot meter: green guarantees a make, yellow is 85 percent accurate for the Shooting Guard and 70 percent for other roles beyond the arc"><div class="meter-zone yellow" id="yellowMeterZone"></div><div class="meter-zone green" id="meterZone"></div><div class="meter-needle" id="meterNeedle"></div></div>
@@ -129,15 +131,16 @@
     </div>
     <div class="below">
       <div class="controls"><kbd>WASD</kbd>/<kbd>Arrows</kbd> move &nbsp; <kbd>Shift</kbd> dash &nbsp; <kbd>Tab</kbd> target &nbsp; <kbd>E</kbd> pass &nbsp; <kbd>Space</kbd> shoot</div>
-      <div class="shot-clock backcourt-clock" aria-label="8-second backcourt clock"><span>BACKCOURT</span><strong id="backcourtClock">08</strong></div>
+      <div class="shot-clock backcourt-clock" role="timer" aria-label="Backcourt clock"><span>BACKCOURT</span><strong id="backcourtClock">08</strong></div>
     </div>
   </section>
 </main>
+<div class="sr-only" id="courtDescription">Blue triangles are your team; red circles are defenders. Move with WASD or arrow keys, hold Shift to dash, use Tab to choose a teammate, press E to pass, and press Space to shoot.</div>
 <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="menu-card">
     <section class="menu-panel" id="mainMenu">
       <div class="eyebrow">Full-Court Attack Strategy Sim · 5 on 5</div>
-      <h2 id="menuTitle">Simply Basketball</h2>
+      <h2 id="menuTitle" tabindex="-1">Simply Basketball</h2>
       <p>Read the defense, move the ball, and take the shot before the clock runs out.</p>
       <div class="menu-actions">
         <button class="menu-button" id="playButton" type="button">Play</button>
@@ -145,29 +148,27 @@
       </div>
     </section>
     <section class="menu-panel" id="howToPanel" aria-labelledby="howToTitle" hidden>
-      <div class="eyebrow">The quick guide · know your five</div>
-      <h2 id="howToTitle">Basketball In A Nutshell</h2>
-      <div class="role-grid">
-        <article class="role-card role-pg"><div class="role-heading"><span class="role-badge">PG</span><strong>Point Guard</strong></div><p>Starts with the ball and restores extra stamina with successful passes.</p></article>
-        <article class="role-card role-sg"><div class="role-heading"><span class="role-badge">SG</span><strong>Shooting Guard</strong></div><p>Best from beyond the arc, with a wider three-point timing window.</p></article>
-        <article class="role-card role-sf"><div class="role-heading"><span class="role-badge">SF</span><strong>Small Forward</strong></div><p>Moves faster on and off the ball to attack open lanes.</p></article>
-        <article class="role-card role-pf"><div class="role-heading"><span class="role-badge">PF</span><strong>Power Forward</strong></div><p>Recovers stamina faster while resting and gets a close-shot boost.</p></article>
-        <article class="role-card role-c"><div class="role-heading"><span class="role-badge">C</span><strong>Center</strong></div><p>Moves into a low-post passing lane, then cuts toward the rim as the carrier attacks. Has the tightest three-point timing window; inside the highlighted box, a two-point dunk is guaranteed, with windmill, one-handed, and two-handed finishes plus a rare cinematic Skyfall Dunk.</p></article>
-      </div>
+      <div class="eyebrow">Quick playbook · read the floor, make your move</div>
+      <h2 id="howToTitle" tabindex="-1">Play Smart</h2>
       <div class="guide-grid">
-        <article class="guide-card"><h3>Controls</h3><p>Move with <strong>WASD / arrow keys</strong>. Use the on-screen <strong>Pause</strong> button or <strong>Esc</strong> to pause, resume, or exit to the menu.</p></article>
-        <article class="guide-card"><h3>Dribbling</h3><p>Hold <strong>Shift</strong> while moving to dash and cross over the nearest defender. Dashing costs extra stamina; the defender is briefly confused.</p></article>
-        <article class="guide-card"><h3>Passing</h3><p><strong>Tab</strong> cycles teammates in range; <strong>E</strong> passes to the selected target. The closest eligible teammate is selected automatically. Successful passes show the ball traveling to the receiver; a red dotted lane means a defender can steal the pass.</p></article>
-        <article class="guide-card"><h3>Shooting</h3><p>Press <strong>Space</strong>, then press it again in a timing zone. Inside the paint, the wider green-only window guarantees a make. Elsewhere, green guarantees a make. Yellow releases are 85% accurate for the Shooting Guard, 70% for other roles beyond the arc, and 75% for other roles inside it. The release window ranges from 4.5 seconds down to about 1.3 seconds at point-blank defender distance, and can be shorter with a low shot clock. Close defenders can swat away layups and jump shots; the result reads “YOU GOT DENIED!” Made green three-pointers lead into a shooter celebration. A shrinking ring shows the nearest defender closing from their last position. If the shot timer expires, the defense either steals the ball or blocks the rushed shot.</p></article>
-        <article class="guide-card"><h3>Basketball IQ</h3><p><strong>Don't hog the ball:</strong> pass when help defense closes in. After passing, cut into open space and keep good spacing so teammates have room to drive. Take the open shot instead of forcing a contested one.</p></article>
-        <article class="guide-card"><h3>Rules &amp; violations</h3><p><strong>8-second violation:</strong> cross half court within eight seconds. <strong>Backcourt violation:</strong> do not return the ball to your half after advancing. <strong>24-second shot-clock violation:</strong> release a shot before time expires. Stepping out of bounds turns the ball over. This game also treats a shot from your own half as a turnover.</p></article>
-        <article class="guide-card"><h3>Stamina &amp; pressure</h3><p>Moving drains stamina; resting recovers it. AI teammates and defenders occasionally ease to a stop to recover, then accelerate smoothly again. Defenders speed up as they close on the ball handler. A nearby defender starts the 1.8-second pressure clock. Contact briefly staggers you, and contested teammates rush to help. Outside the arc, low stamina tightens non-shooters' timing window; Centers have the tightest window, while the Shooting Guard avoids the extra fatigue penalty. The highlighted Center paint is a guaranteed dunk zone.</p></article>
+        <article class="guide-card"><h3>Make your move</h3><p><strong>WASD / arrows</strong> move; hold <strong>Shift</strong> to dash. Press <strong>Tab</strong> to pick a teammate and <strong>E</strong> to pass. Pass, then cut into open space.</p></article>
+        <article class="guide-card"><h3>Finish strong</h3><p>Press <strong>Space</strong> to shoot, then again on the meter. Green is a sure make; yellow is a risk, and a badly mistimed shot may sail wide as an airball. In the paint, layups and high-arc floaters can beat a defender.</p></article>
+        <article class="guide-card"><h3>Keep the ball</h3><p>Move across half court in <strong>8 seconds</strong>; shoot within <strong>24</strong>. Stay in bounds; a shot from your own half is a turnover. Moving costs stamina, while resting and completing passes restore it.</p></article>
+        <article class="guide-card"><h3>Read the defense</h3><p>Watch the shrinking ring: pass or change pace before pressure builds. Power Forwards and Centers can push paint defenders back for a 1.5-second shot chance; Centers dunk in the blue zone. Use <strong>Pause</strong> or <strong>Esc</strong> to pause, and Exit to Main Menu to restart.</p></article>
+      </div>
+      <div class="eyebrow">Five players, five strengths</div>
+      <div class="role-grid">
+        <article class="role-card role-pg"><div class="role-heading"><span class="role-badge">PG</span><strong>Point Guard</strong></div><p>Starts with the ball and earns extra stamina from completed passes.</p></article>
+        <article class="role-card role-sg"><div class="role-heading"><span class="role-badge">SG</span><strong>Shooting Guard</strong></div><p>Best three-point shooter, with a wider timing window from deep.</p></article>
+        <article class="role-card role-sf"><div class="role-heading"><span class="role-badge">SF</span><strong>Small Forward</strong></div><p>Fastest on the floor; use that speed to find open lanes.</p></article>
+        <article class="role-card role-pf"><div class="role-heading"><span class="role-badge">PF</span><strong>Power Forward</strong></div><p>Recovers stamina quickly and can move a paint defender to open a 1.5-second shot window.</p></article>
+        <article class="role-card role-c"><div class="role-heading"><span class="role-badge">C</span><strong>Center</strong></div><p>Power through paint contact and dunk in the blue zone. Hold <strong>Shift</strong> while pressing <strong>Space</strong> there for a Starfall Dunk.</p></article>
       </div>
       <div class="menu-actions"><button class="menu-button secondary" id="backButton" type="button">Back</button><button class="menu-button" id="helpPlayButton" type="button">Play</button></div>
     </section>
     <section class="menu-panel" id="pausePanel" aria-labelledby="pauseTitle" hidden>
       <div class="eyebrow">Game paused</div>
-      <h2 id="pauseTitle">Take a breather</h2>
+      <h2 id="pauseTitle" tabindex="-1">Take a breather</h2>
       <p>The clock and players are paused. Resume when you are ready, or return to the main menu.</p>
       <div class="menu-actions">
         <button class="menu-button" id="resumeButton" type="button">Resume</button>
@@ -181,8 +182,12 @@
   "use strict";
   const canvas = document.getElementById("court");
   const ctx = canvas.getContext("2d");
+  const visualMotionScale = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? .25 : 1;
   const boardEl = document.querySelector(".board");
   const statusEl = document.getElementById("status");
+  const announcerEl = document.getElementById("announcer");
+  const gameMain = document.querySelector("main");
+  const menuCard = document.querySelector(".menu-card");
   const meterWrap = document.getElementById("meterWrap");
   const meter = document.getElementById("meter");
   const meterHint = document.getElementById("meterHint");
@@ -190,7 +195,7 @@
   const meterZone = document.getElementById("meterZone");
   const meterNeedle = document.getElementById("meterNeedle");
   const shotReadout = document.getElementById("shotReadout");
-  const possessionEl = document.getElementById("possession");
+  const simulationEl = document.getElementById("simulation");
   const scoreEl = document.getElementById("score");
   const shotClockEl = document.getElementById("shotClock");
   const backcourtClockEl = document.getElementById("backcourtClock");
@@ -205,18 +210,25 @@
   const pausePanel = document.getElementById("pausePanel");
   const resumeButton = document.getElementById("resumeButton");
   const exitButton = document.getElementById("exitButton");
-  const W = 760, H = 700, PRESSURE_LIMIT = 1.8, BACKCOURT_LIMIT = 8, PERFECT_RELEASE = .68;
+  const W = 760, H = 700, HALF_COURT_Y = H / 2, PRESSURE_LIMIT = 1.8, BACKCOURT_LIMIT = 8, PERFECT_RELEASE = .68;
   const DEFENDER_INFLUENCE_RANGE = 165, DEFENDER_GUARD_RANGE = 125, DEFENDER_PRESSURE_RANGE = 62;
   const PASS_RANGE = 300, PLAYER_COLLISION_DISTANCE = 30, PLAYER_SEPARATION_DISTANCE = 44, MAX_SHOT_DURATION = 4.5, STEAL_ANIMATION_DURATION = 1.35, CENTER_PAINT_SPEED_BOOST = 1.12;
-  const DUNK_ANIMATION_DURATION = 1.6, SKYFALL_DUNK_DURATION = 3.1, SKYFALL_DUNK_CHANCE = .05;
+  const DUNK_ANIMATION_DURATION = 2.2, STARFALL_DUNK_DURATION = 2.7;
+  const STARFALL_BALL_DROP_SPEED = 1.5;
+  const STARFALL_BALL_FLIGHT_START = .22, STARFALL_BALL_FLIGHT_SPAN = .30;
+  const STARFALL_BALL_IMPACT_PROGRESS = STARFALL_BALL_FLIGHT_START + STARFALL_BALL_FLIGHT_SPAN;
+  const ARM_COLOR = "#080a09", ARM_OUTLINE = "#020303";
+  const POWER_POST_PUSH_DURATION = 1, PAINT_SHOT_WINDOW = 1.5;
   const CONTACT_STUN_DURATION = .24, CONTACT_SPEED_FACTOR = .45;
   const PAINT = { left: 300, right: 460, top: 25, bottom: 205 };
   const THREE_POINT_RADIUS = 232, PLAYER_FEET_OFFSET = 12;
   const THREE_POINT_ANGLE = Math.acos(230 / THREE_POINT_RADIUS);
   const CENTER_DUNK_ZONE = { left: 320, top: 35, right: 440, bottom: 110 };
   const positions = ["PG", "SG", "SF", "PF", "C"];
+  const TEAM_BLUE = "#2e6f9e";
+  // Court positions are canvas pixels; y gets smaller as players move toward the basket.
   const basketballTips = [
-    "TIP · Don't hog the ball—pass when help defense shifts.",
+    "TIP · Don't hog the ball—pass when defense shifts.",
     "TIP · Pass then cut: moving without the ball creates a return lane.",
     "TIP · Keep spacing; crowded teammates close driving and passing lanes.",
     "TIP · Save your dash for an advantage; movement also drains stamina.",
@@ -227,10 +239,11 @@
   const keys = new Set();
   const team = [];
   const defenders = [];
-  let carrier = 0, targetIndex = 1, possession = 1, score = 0;
+  let carrier = 0, targetIndex = 1, simulation = 1, score = 0;
   let mode = "play", pausedMode = "play", meterTime = 0, shotElapsed = 0, shotMeterSpeed = 1.5, shotDuration = MAX_SHOT_DURATION, pressureTime = 0, restartTime = 0;
+  let focusReturnTarget = null;
   let basketballTipIndex = 0, basketballTipTime = 0;
-  let helpCallTime = 0, contactStunTime = 0, contactWasActive = false, carrierWasContested = false;
+  let helpCallTime = 0, contactStunTime = 0, contactWasActive = false, carrierWasContested = false, paintShotOpportunity = 0;
   let shotClock = 24, backcourtClock = BACKCOURT_LIMIT, frontcourtReached = false;
   const CROSSOVER_DURATION = .36, CROSSOVER_COOLDOWN = .55;
   let dashWasActive = false, dribbleSide = 1, crossoverFromSide = 1, crossoverTime = 0, crossoverCooldown = 0;
@@ -243,6 +256,7 @@
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const smoothStep = progress => progress * progress * (3 - 2 * progress);
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  // These checks keep players from walking through each other or bunching up.
   function blocksMovement(point, actor, other, minimumDistance) {
     const nextDistance = dist(point, other);
     return nextDistance < minimumDistance && nextDistance < dist(actor, other);
@@ -282,6 +296,7 @@
     x, y, stamina: 100, color, position, vx: 0, vy: 0,
     recoveryBeat: 0, recoveryCooldown: 3 + Math.random() * 4
   });
+  // Start players apart so the first possession does not begin in a pile.
   function randomCourtPosition(occupied, minDistance) {
     for (let attempt = 0; attempt < 120; attempt++) {
       const point = { x: 70 + Math.random() * 620, y: 50 + Math.random() * 600 };
@@ -322,11 +337,16 @@
   function staminaSpeed(actor) {
     return .85 + .15 * actor.stamina / 100;
   }
+  // This is the painted key at either end of the top-down court.
   function isInPaintArea(actor) {
     const inBounds = actor.x >= PAINT.left && actor.x <= PAINT.right;
     const inTopPaint = actor.y >= PAINT.top && actor.y <= PAINT.bottom;
     const inBottomPaint = actor.y >= H - PAINT.bottom && actor.y <= H - PAINT.top;
     return inBounds && (inTopPaint || inBottomPaint);
+  }
+  function isInsideShotPaint(actor) {
+    return actor.x >= PAINT.left && actor.x <= PAINT.right
+      && actor.y >= PAINT.top && actor.y <= PAINT.bottom;
   }
   function paintMovementSpeed(actor) {
     return actor.position === "C" && isInPaintArea(actor) ? CENTER_PAINT_SPEED_BOOST : 1;
@@ -341,23 +361,26 @@
     return actor.recoveryBeat > 0;
   }
 
+  // Each simulation starts with a fresh lineup, clocks, and stamina.
   function resetPossession() {
     team.length = 0; defenders.length = 0;
-    team.push(player(380, 570, "#8de1a4", "PG"));
-    const teamColors = ["#74c7ed", "#f5cf72", "#d5a5f2", "#f0a780"];
+    team.push(player(380, 570, TEAM_BLUE, "PG"));
     for (let i = 1; i < positions.length; i++) {
       const spot = randomCourtPosition(team, 95);
-      team.push(player(spot.x, spot.y, teamColors[i - 1], positions[i]));
+      team.push(player(spot.x, spot.y, TEAM_BLUE, positions[i]));
     }
     for (const position of positions) {
       const spot = randomCourtPosition(team.concat(defenders), 75);
-      const defender = player(spot.x, spot.y, "#f17b72", position);
+      const defender = player(spot.x, spot.y, "#c65d57", position);
       defender.burstTime = 0;
       defender.burstCooldown = 1.5 + Math.random() * 2.5;
+      defender.pushTime = 0;
+      defender.pushVx = 0;
+      defender.pushVy = 0;
       defenders.push(defender);
     }
     carrier = 0; targetIndex = 1; pressureTime = 0; shotClock = 24; backcourtClock = BACKCOURT_LIMIT; frontcourtReached = false; mode = "play"; restartTime = 0;
-    helpCallTime = 0; contactStunTime = 0; contactWasActive = false; carrierWasContested = false;
+    helpCallTime = 0; contactStunTime = 0; contactWasActive = false; carrierWasContested = false; paintShotOpportunity = 0;
     shotDuration = MAX_SHOT_DURATION; shotElapsed = 0; shotApproachAngle = 0; shotApproachRadius = 120; stealElapsed = 0; dunkElapsed = 0; dunkDuration = DUNK_ANIMATION_DURATION; dunkStyle = "twoHanded"; shotInPaint = false;
     shotBlocked = false; shotBlocker = null;
     passAnimation = null;
@@ -369,22 +392,52 @@
   }
   resetPossession();
   mode = "menu";
+  gameMain.inert = true;
+  playButton.focus({ preventScroll: true });
+  // Menu buttons just switch the game mode and show the panel that goes with it.
   playButton.addEventListener("click", startGame);
   helpPlayButton.addEventListener("click", startGame);
   howToButton.addEventListener("click", () => {
     mainMenu.hidden = true;
     howToPanel.hidden = false;
+    menuCard.scrollTop = 0;
     menuOverlay.setAttribute("aria-labelledby", "howToTitle");
+    document.getElementById("howToTitle").focus({ preventScroll: true });
   });
   backButton.addEventListener("click", () => {
     howToPanel.hidden = true;
     mainMenu.hidden = false;
+    menuCard.scrollTop = 0;
     menuOverlay.setAttribute("aria-labelledby", "menuTitle");
+    document.getElementById("menuTitle").focus({ preventScroll: true });
   });
   pauseButton.addEventListener("click", pauseGame);
   resumeButton.addEventListener("click", resumeGame);
   exitButton.addEventListener("click", exitToMenu);
+  // Keep keyboard focus inside the visible menu while the game is paused.
+  menuOverlay.addEventListener("keydown", event => {
+    if (event.key !== "Tab" || menuOverlay.hidden) return;
+    const focusable = Array.from(menuOverlay.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(element => !element.closest("[hidden]") && element.getClientRects().length > 0);
+    if (focusable.length === 0) {
+      event.preventDefault();
+      return;
+    }
+    const currentIndex = focusable.indexOf(document.activeElement);
+    if (currentIndex === -1) {
+      event.preventDefault();
+      (event.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
+    } else if (event.shiftKey && currentIndex === 0) {
+      event.preventDefault();
+      focusable[focusable.length - 1].focus();
+    } else if (!event.shiftKey && currentIndex === focusable.length - 1) {
+      event.preventDefault();
+      focusable[0].focus();
+    }
+  });
   function startGame() {
+    gameMain.inert = false;
     menuOverlay.hidden = true;
     pausePanel.hidden = true;
     mode = "play";
@@ -395,9 +448,12 @@
     updateBackcourtClockDisplay();
     lastTime = performance.now();
     say("Bring the ball up court. Find a lane or pass ahead.");
+    pauseButton.focus({ preventScroll: true });
   }
   function pauseGame() {
     if (mode === "menu" || mode === "paused") return;
+    focusReturnTarget = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+      ? document.activeElement : pauseButton;
     pausedMode = mode;
     mode = "paused";
     keys.clear();
@@ -405,17 +461,23 @@
     mainMenu.hidden = true;
     howToPanel.hidden = true;
     pausePanel.hidden = false;
+    gameMain.inert = true;
+    menuCard.scrollTop = 0;
     menuOverlay.setAttribute("aria-labelledby", "pauseTitle");
-    resumeButton.focus();
+    resumeButton.focus({ preventScroll: true });
   }
   function resumeGame() {
     if (mode !== "paused") return;
     mode = pausedMode;
     keys.clear();
+    gameMain.inert = false;
     menuOverlay.hidden = true;
     pausePanel.hidden = true;
     menuOverlay.setAttribute("aria-labelledby", "menuTitle");
     lastTime = performance.now();
+    const target = focusReturnTarget || pauseButton;
+    focusReturnTarget = null;
+    target.focus({ preventScroll: true });
   }
   function exitToMenu() {
     resetPossession();
@@ -424,11 +486,16 @@
     mainMenu.hidden = false;
     howToPanel.hidden = true;
     menuOverlay.hidden = false;
+    gameMain.inert = true;
+    menuCard.scrollTop = 0;
     menuOverlay.setAttribute("aria-labelledby", "menuTitle");
+    playButton.focus({ preventScroll: true });
   }
 
+  // Keep the short status message and clock text updates in one place.
   function say(text, duration) {
     statusEl.textContent = text;
+    announcerEl.textContent = text;
     if (duration) notice = duration;
   }
   function updateShotClockDisplay() {
@@ -442,9 +509,28 @@
     for (const d of defenders) { const n = dist(p, d); if (n < bestD) { bestD = n; best = d; } }
     return { player: best, distance: bestD };
   }
+  function pushDefenderAway(defender, carrier) {
+    let dx = defender.x - carrier.x, dy = defender.y - carrier.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 1) {
+      dx = carrier.x < 380 ? -1 : 1;
+      dy = 0;
+    } else {
+      dx /= distance;
+      dy /= distance;
+    }
+    defender.pushTime = POWER_POST_PUSH_DURATION;
+    defender.pushVx = dx * 180;
+    defender.pushVy = dy * 180;
+    defender.vx = 0;
+    defender.vy = 0;
+    defender.confusedTime = 0;
+    defender.burstTime = 0;
+  }
   function turnover(text, title, duration) {
     if (mode === "resetting") return;
     passAnimation = null;
+    paintShotOpportunity = 0;
     mode = "resetting"; restartTime = duration || 1.7; pressureTime = 0;
     resetTitle = title || "TURNOVER";
     say(text + " Possession lost — resetting.", restartTime);
@@ -471,6 +557,7 @@
     return p.x >= CENTER_DUNK_ZONE.left && p.x <= CENTER_DUNK_ZONE.right
       && p.y >= CENTER_DUNK_ZONE.top && p.y <= CENTER_DUNK_ZONE.bottom;
   }
+  // Distance, fatigue, and nearby defenders all shape the shot we take.
   function getShotProfile(p) {
     const hoopDistance = Math.hypot(p.x - 380, p.y - 45);
     const range = Math.hypot(p.x - 380, p.y - 100);
@@ -482,7 +569,7 @@
     const lowStaminaThreeFactor = threePointAttempt && p.position !== "SG"
       ? clamp((.5 - stamina) / .5, 0, 1) : 0;
     const shootingStamina = threePointAttempt && p.position === "SG" ? Math.max(stamina, .5) : stamina;
-    const inPaint = p.x >= 250 && p.x <= 510 && p.y <= 195;
+    const inPaint = isInsideShotPaint(p);
     const closeShot = hoopDistance < 190;
     let timingBonus = 0, accuracyBonus = 0, meterSpeedBonus = 0;
     if (p.position === "SG") {
@@ -507,32 +594,36 @@
     const rangePenalty = clamp((contestedRange - 120) / 700, 0, .65);
     const pressurePenalty = clamp((95 - defenderDistance) / 240, 0, .4);
     return {
-      hoopDistance, courtDistance, stamina,
+      hoopDistance, stamina,
       threePointAttempt, inPaint, timingWindow, meterSpeed,
       rangePenalty, pressurePenalty, accuracyBonus, lowStaminaThreeFactor, shootingStamina
     };
   }
+  // Shooting switches to the side view and starts the release timer.
   function shoot() {
     if (mode !== "play" || passAnimation) return;
     const p = team[carrier];
-    if (p.y > 360) {
+    if (p.y > HALF_COURT_Y) {
       turnover("Backcourt shot! You must cross half court before shooting.", "BACKCOURT SHOT");
       return;
     }
     const profile = getShotProfile(p);
     shotInPaint = profile.inPaint;
     yellowMakeChance = getYellowMakeChance(p, profile);
+    const paintWindowActive = paintShotOpportunity > 0
+      && (p.position === "C" || p.position === "PF") && profile.inPaint;
     if (p.position === "C" && isCenterDunkZone(p)) {
+      paintShotOpportunity = 0;
       shotType = "DUNK!";
       shotPoints = 2;
       shotMade = true;
       resultTitle = "DUNK! +2 POINTS";
-      dunkStyle = Math.random() < SKYFALL_DUNK_CHANCE
-        ? "skyfall" : ["windmill", "oneHanded", "twoHanded"][Math.floor(Math.random() * 3)];
-      dunkDuration = dunkStyle === "skyfall" ? SKYFALL_DUNK_DURATION : DUNK_ANIMATION_DURATION;
+      dunkStyle = keys.has("Shift")
+        ? "starfall" : ["windmill", "oneHanded", "twoHanded"][Math.floor(Math.random() * 3)];
+      dunkDuration = dunkStyle === "starfall" ? STARFALL_DUNK_DURATION : DUNK_ANIMATION_DURATION;
       mode = "dunk"; dunkElapsed = 0; restartTime = dunkDuration;
       meterWrap.style.display = "none";
-      say(dunkStyle === "skyfall" ? "SKYFALL!" : dunkStyle === "windmill" ? "WINDMILL!"
+      say(dunkStyle === "starfall" ? "STARFALL DUNK!" : dunkStyle === "windmill" ? "WINDMILL!"
         : dunkStyle === "oneHanded" ? "ONE-HAND!" : "TWO-HAND!", dunkDuration);
       return;
     }
@@ -540,18 +631,24 @@
     const defenderPressure = clamp((DEFENDER_INFLUENCE_RANGE - nearest.distance) / DEFENDER_INFLUENCE_RANGE, 0, 1);
     shotApproachAngle = Math.atan2(nearest.player.y - p.y, nearest.player.x - p.x);
     shotApproachRadius = clamp(nearest.distance * .72, 38, 135);
-    shotDuration = Math.max(.05, Math.min(MAX_SHOT_DURATION, shotClock, MAX_SHOT_DURATION - defenderPressure * 3.2));
+    shotDuration = paintWindowActive
+      ? Math.max(.05, Math.min(paintShotOpportunity, shotClock))
+      : Math.max(.05, Math.min(MAX_SHOT_DURATION, shotClock, MAX_SHOT_DURATION - defenderPressure * 3.2));
+    paintShotOpportunity = 0;
     mode = "shoot"; meterTime = 0; shotElapsed = 0; meterWrap.style.display = "block";
-    shotZoneWidth = shotInPaint ? Math.max(profile.timingWindow, .36) : profile.timingWindow;
+    shotZoneWidth = shotInPaint ? Math.max(profile.timingWindow, .39) : profile.timingWindow;
     shotMeterSpeed = profile.meterSpeed;
     shotReadout.textContent = `${shotDuration.toFixed(1)}s · ${shotInPaint ? "Green only · 100%" : `Green 100% · Yellow ${Math.round(yellowMakeChance * 100)}%`}`;
-    meterHint.textContent = shotInPaint
+    meterHint.textContent = paintWindowActive
+      ? "Power-post opening: the defender is displaced. Release before this 1.5-second shot window closes."
+      : shotInPaint
       ? "Inside the paint: wider green window, 100% make chance."
       : `Green: 100% guaranteed · Yellow: ${Math.round(yellowMakeChance * 100)}% for this role and range. Close defenders and low shot-clock time shorten your window.`;
     meter.setAttribute("aria-label", shotInPaint
       ? "Shot meter: wide green zone guarantees a make"
       : `Shot meter: green guarantees a make, yellow is ${Math.round(yellowMakeChance * 100)} percent accurate for this role and range`);
-    say("Side view: release before the shot clock or nearby defender closes in.");
+    if (paintWindowActive) say("POWER POST · Shoot within the 1.5-second opening.", shotDuration);
+    else say("Side view: release before the shot clock or nearby defender closes in.");
   }
   function beginShotClockSteal() {
     if (mode !== "shoot") return;
@@ -585,6 +682,7 @@
     shotResultMessage = "Shot clock expired — the defender blocks the rushed shot.";
     say("Shot clock expired — the defender gets a piece of it!", flightDuration);
   }
+  // A clean release is safest; a close defender can still block a miss.
   function releaseShot() {
     if (mode !== "shoot") return;
     const p = team[carrier];
@@ -611,30 +709,36 @@
     shotBlocked = !shotMade && Math.random() < blockChance;
     shotBlocker = shotBlocked ? nearest.player : null;
     blockedShotStyle = profile.inPaint ? "layup" : "jump";
+    const floater = profile.inPaint && !shotBlocked && Math.random() < .35;
     shotPoints = profile.threePointAttempt ? 3 : 2;
     shotType = profile.inPaint
-      ? (profile.courtDistance < 105 && (p.position === "C" || p.position === "PF") ? "DUNK!" : "LAYUP!")
+      ? (floater ? "FLOATER!" : "LAYUP!")
       : (profile.threePointAttempt
         ? (shotMade ? ["SWISH!", "3-POINTER!", "GREEN GIANT!"][Math.floor(Math.random() * 3)] : "3-POINT TRY")
         : "JUMPSHOT!");
-    shotBanked = shotMade && !shotBlocked && Math.random() < (profile.threePointAttempt ? .12 : .28);
+    shotBanked = shotMade && !shotBlocked && !floater && Math.random() < (profile.threePointAttempt ? .12 : .28);
     shotBucketCallout = shotMade && !shotBanked && Math.random() < .3;
     if (shotBanked) shotType = "BANK SHOT!";
-    flightStyle = shotBlocked ? "blocked" : profile.inPaint ? "layup" : profile.threePointAttempt && greenRelease ? "three" : "jump";
+    flightStyle = shotBlocked ? "blocked" : floater ? "floater"
+      : profile.inPaint ? "layup" : profile.threePointAttempt && greenRelease ? "three" : "jump";
     flightTime = 0;
     flightDuration = flightStyle === "blocked" ? 1.65
-      : flightStyle === "three" ? (shotMade ? 3.7 : 2.35)
+      : flightStyle === "three" ? (shotMade ? 4.25 : 2.8)
+        : flightStyle === "floater" ? (shotMade ? 2 : 1.2)
         : flightStyle === "layup" ? (shotMade ? 2.1 : 1.2) : shotMade ? 2.2 : 1.2;
     mode = "flight";
     meterWrap.style.display = "none";
     resultTitle = shotBlocked ? "YOU GOT DENIED!"
-      : shotMade ? (shotBucketCallout ? "BUCKETS!" : shotType) : "MISSED SHOT";
+      : shotMade ? (shotBucketCallout ? "BUCKETS!" : shotType)
+        : shotMissStyle === "airball" ? "AIRBALL!" : "MISSED SHOT";
     shotResultMessage = shotBlocked
       ? "You got denied! The defender swats the ball away."
       : shotMade
       ? `${shotBucketCallout ? "BUCKETS!" : shotType} +${shotPoints} points!`
-      : "Missed shot.";
+      : shotMissStyle === "airball" ? "Airball! The shot sailed wide."
+        : "Missed shot.";
   }
+  // The closest point on the pass line tells us if a defender can intercept it.
   function segmentDistance(p, a, b) {
     const dx = b.x - a.x, dy = b.y - a.y;
     const t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
@@ -649,17 +753,18 @@
       .map((receiver, index) => ({ receiver, index, distance: dist(from, receiver) }))
       .filter(target => target.index !== carrier
         && target.distance <= PASS_RANGE
-        && !(frontcourtReached && target.receiver.y > 360))
+        && !(frontcourtReached && target.receiver.y > HALF_COURT_Y))
       .sort((a, b) => a.distance - b.distance);
   }
   function chooseBestPassTarget() {
     const candidates = getPassTargets();
     return candidates.length ? candidates[0].index : -1;
   }
+  // Passes do not use stamina, but a defender standing in the lane can steal one.
   function passBall() {
     if (mode !== "play" || passAnimation) return;
     const from = team[carrier];
-    if (from.y <= 360) frontcourtReached = true;
+    if (from.y <= HALF_COURT_Y) frontcourtReached = true;
     const candidates = getPassTargets();
     if (!candidates.some(target => target.index === targetIndex)) targetIndex = chooseBestPassTarget();
     if (targetIndex < 0) {
@@ -667,7 +772,7 @@
       return;
     }
     const to = team[targetIndex];
-    if (frontcourtReached && to.y > 360) {
+    if (frontcourtReached && to.y > HALF_COURT_Y) {
       turnover("Backcourt violation! The pass went back over half court.", "BACKCOURT VIOLATION");
       return;
     }
@@ -685,12 +790,13 @@
     from.stamina = clamp(from.stamina + (carrier === 0 ? 26 : 16), 0, 100);
     carrier = targetIndex;
     team[carrier].stamina = clamp(team[carrier].stamina + 10, 0, 100);
-    if (team[carrier].y <= 360) frontcourtReached = true;
+    if (team[carrier].y <= HALF_COURT_Y) frontcourtReached = true;
     pressureTime = 0;
     helpCallTime = 0;
     contactStunTime = 0;
     contactWasActive = false;
     carrierWasContested = false;
+    paintShotOpportunity = 0;
     targetIndex = chooseBestPassTarget();
     updateBackcourtClockDisplay();
     say("Clean pass. The passer and receiver recover stamina.", 1.4);
@@ -723,6 +829,7 @@
       defender.confusionSide = Math.sign(defender.x - ball.x) || 1;
     }
   }
+  // Update uses seconds, so movement and timers stay steady across frame rates.
   function update(dt) {
     notice = Math.max(0, notice - dt);
     if (mode === "menu" || mode === "paused") return;
@@ -750,8 +857,8 @@
     if (mode === "resetting" || mode === "result") {
       restartTime -= dt;
       if (restartTime <= 0) {
-        possession++;
-        possessionEl.textContent = String(possession).padStart(2, "0");
+        simulation++;
+        simulationEl.textContent = String(simulation).padStart(2, "0");
         resetPossession();
         say("New possession. Bring the ball up court.", 1.6);
       }
@@ -800,6 +907,11 @@
       return;
     }
     const ball = team[carrier];
+    if (paintShotOpportunity > 0) {
+      if ((ball.position === "C" || ball.position === "PF") && isInsideShotPaint(ball)) {
+        paintShotOpportunity = Math.max(0, paintShotOpportunity - dt);
+      } else paintShotOpportunity = 0;
+    }
     helpCallTime = Math.max(0, helpCallTime - dt);
     contactStunTime = Math.max(0, contactStunTime - dt);
     crossoverCooldown = Math.max(0, crossoverCooldown - dt);
@@ -851,9 +963,18 @@
     else ball.vy = 0;
     const touchingDefender = hitHorizontalDefender || hitVerticalDefender;
     if (touchingDefender && !contactWasActive) {
-      contactStunTime = CONTACT_STUN_DURATION;
-      helpCallTime = .5;
-      targetIndex = chooseBestPassTarget();
+      if ((ball.position === "C" || ball.position === "PF") && isInsideShotPaint(ball)) {
+        const defender = nearestDefender(ball).player;
+        pushDefenderAway(defender, ball);
+        contactStunTime = 0;
+        pressureTime = 0;
+        paintShotOpportunity = PAINT_SHOT_WINDOW;
+        say("POWER POST · Defender pushed back. Shoot within 1.5s!", PAINT_SHOT_WINDOW);
+      } else {
+        contactStunTime = CONTACT_STUN_DURATION;
+        helpCallTime = .5;
+        targetIndex = chooseBestPassTarget();
+      }
     }
     contactWasActive = touchingDefender;
     const nearest = nearestDefender(ball);
@@ -863,13 +984,14 @@
     if (pressured && !carrierWasContested) {
       helpCallTime = .5;
       targetIndex = chooseBestPassTarget();
+      say("A defender is closing in. Pass or create space.");
     }
     carrierWasContested = pressured;
     if (ball.x < 43 || ball.x > 717 || ball.y < 39 || ball.y > 661) {
       turnover("Out of bounds! The defense gets the ball.", "OUT OF BOUNDS");
       return;
     }
-    if (ball.y <= 360) frontcourtReached = true;
+    if (ball.y <= HALF_COURT_Y) frontcourtReached = true;
     else if (frontcourtReached) {
       turnover("Backcourt violation! You brought the ball back over half court.", "BACKCOURT VIOLATION");
       return;
@@ -921,6 +1043,7 @@
       updateActorStamina(mate, moving, dt, 4.2, 2.5, nearestDefender(mate).distance);
     }
     if (!getPassTargets().some(target => target.index === targetIndex)) targetIndex = chooseBestPassTarget();
+    // Defenders track their matchups, recover stamina, and burst when the play changes.
     defenders.forEach((d, i) => {
       const oldX = d.x, oldY = d.y;
       const nearbyActors = team.concat(defenders.filter((other, index) => index !== i));
@@ -931,7 +1054,20 @@
       if (recovering && (crowded || carrierPressure > 0)) d.recoveryBeat = 0;
       d.burstTime = Math.max(0, d.burstTime - dt);
       d.burstCooldown = Math.max(0, d.burstCooldown - dt);
-      if (d.confusedTime > 0) {
+      if (d.pushTime > 0) {
+        d.pushTime = Math.max(0, d.pushTime - dt);
+        const isBlocked = point => nearbyActors.some(other => blocksMovement(point, d, other, PLAYER_COLLISION_DISTANCE));
+        const nextX = { x: clamp(d.x + d.pushVx * dt, 43, 717), y: d.y };
+        if (!isBlocked(nextX)) d.x = nextX.x;
+        else d.pushVx = 0;
+        const nextY = { x: d.x, y: clamp(d.y + d.pushVy * dt, 39, 661) };
+        if (!isBlocked(nextY)) d.y = nextY.y;
+        else d.pushVy = 0;
+        const damping = Math.exp(-4 * dt);
+        d.pushVx *= damping;
+        d.pushVy *= damping;
+        if (d.pushTime === 0) { d.pushVx = 0; d.pushVy = 0; }
+      } else if (d.confusedTime > 0) {
         d.confusedTime = Math.max(0, d.confusedTime - dt);
         const progress = 1 - d.confusedTime / .5;
         const sway = Math.sin(progress * Math.PI * 4) * 12 * d.confusionSide;
@@ -988,20 +1124,34 @@
     }
   }
 
+  // Draw the floor first, then its lines and paint so the players stay easy to read.
   function drawCourt() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#b87848"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#c98c5d"; ctx.fillRect(28, 24, 704, 652);
-    ctx.fillStyle = "#168cf0aa";
+    ctx.fillStyle = "#d0c0a8"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#eaddc5"; ctx.fillRect(29, 25, 702, 650);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(29, 25, 702, 650); ctx.clip();
+    for (let row = 0, y = 25; y < 675; row++, y += 44) {
+      ctx.fillStyle = row % 2 ? "#dfc9a322" : "#ffffff18";
+      ctx.fillRect(29, y, 702, 44);
+      ctx.strokeStyle = "#9c784833"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(29, y); ctx.lineTo(731, y); ctx.stroke();
+      const offset = row % 2 ? 52 : 0;
+      for (let x = 29 + offset + 108; x < 731; x += 108) {
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, Math.min(y + 44, 675)); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.fillStyle = "#78a9c733";
     ctx.fillRect(PAINT.left, PAINT.top, PAINT.right - PAINT.left, PAINT.bottom - PAINT.top);
     ctx.fillRect(PAINT.left, H - PAINT.bottom, PAINT.right - PAINT.left, PAINT.bottom - PAINT.top);
-    ctx.fillStyle = "#84d89a99";
+    ctx.fillStyle = "#397da866";
     ctx.fillRect(CENTER_DUNK_ZONE.left, CENTER_DUNK_ZONE.top,
       CENTER_DUNK_ZONE.right - CENTER_DUNK_ZONE.left, CENTER_DUNK_ZONE.bottom - CENTER_DUNK_ZONE.top);
-    ctx.strokeStyle = "#f3d9b8"; ctx.lineWidth = 3;
+    ctx.strokeStyle = "#493b2d"; ctx.lineWidth = 3;
     ctx.strokeRect(29, 25, 702, 650);
-    ctx.beginPath(); ctx.moveTo(29, 360); ctx.lineTo(731, 360); ctx.stroke();
-    ctx.beginPath(); ctx.arc(380, 360, 66, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(29, HALF_COURT_Y); ctx.lineTo(731, HALF_COURT_Y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(380, HALF_COURT_Y, 66, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeRect(PAINT.left, PAINT.top, PAINT.right - PAINT.left, PAINT.bottom - PAINT.top);
     ctx.strokeRect(PAINT.left, H - PAINT.bottom, PAINT.right - PAINT.left, PAINT.bottom - PAINT.top);
     ctx.beginPath(); ctx.arc(380, PAINT.bottom, 58, 0, Math.PI); ctx.stroke();
@@ -1024,14 +1174,14 @@
     ctx.beginPath(); ctx.arc(380, H - 45, 45, Math.PI, Math.PI * 2); ctx.stroke();
     drawTopDownHoop();
     ctx.save(); ctx.translate(0, H); ctx.scale(1, -1); drawTopDownHoop(); ctx.restore();
-    ctx.fillStyle = "#f3d9b8"; ctx.font = "800 12px system-ui"; ctx.textAlign = "center";
+    ctx.fillStyle = "#493b2d"; ctx.font = "800 12px system-ui"; ctx.textAlign = "center";
     ctx.fillText("CENTER DUNK · 100%", 380, 150);
   }
   function drawTopDownHoop() {
     ctx.fillStyle = "#e9eee7"; ctx.strokeStyle = "#52645a"; ctx.lineWidth = 2;
     ctx.fillRect(332, 26, 96, 10); ctx.strokeRect(332, 26, 96, 10);
     ctx.strokeStyle = "#718179"; ctx.lineWidth = 1; ctx.strokeRect(367, 28, 26, 5);
-    ctx.strokeStyle = "#efe8d8"; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#344137"; ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(363, 48); ctx.lineTo(370, 72); ctx.moveTo(370, 47); ctx.lineTo(375, 74);
     ctx.moveTo(380, 46); ctx.lineTo(380, 75); ctx.moveTo(390, 47); ctx.lineTo(385, 74);
@@ -1047,45 +1197,58 @@
     if (mode !== "play" || passAnimation) return;
     const from = team[carrier];
     if (targetIndex < 0) {
+      const label = "NO TEAMMATE IN RANGE";
       ctx.fillStyle = "#fff6be";
       ctx.font = "800 10px system-ui";
       ctx.textAlign = "center";
-      ctx.fillText("NO TEAMMATE IN RANGE", from.x, from.y - 52);
+      const halfWidth = ctx.measureText(label).width / 2;
+      const labelX = clamp(from.x, halfWidth + 8, W - halfWidth - 8);
+      const labelY = from.y - 52 < 14 ? from.y + 32 : from.y - 52;
+      ctx.fillText(label, labelX, labelY);
       return;
     }
     const to = team[targetIndex];
     ctx.save(); ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y);
-    ctx.strokeStyle = getPassBlocker(from, to) ? "#ff665f" : "#b8ed91";
+    ctx.strokeStyle = getPassBlocker(from, to) ? "#d8756d" : "#9fc77c";
     ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.setLineDash([2, 8]); ctx.stroke();
     ctx.restore();
   }
+  // These blue triangles are our team; circles below are the defenders.
   function drawTriangle(p, active, selected) {
     ctx.save(); ctx.translate(p.x, p.y);
+    const nearTop = p.y < 75;
+    const labelSide = p.x > W / 2 ? -1 : 1;
     ctx.fillStyle = p.color; ctx.strokeStyle = selected ? "#fff6be" : "#18241d";
     ctx.lineWidth = selected ? 4 : 2;
     ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(14, 12); ctx.lineTo(-14, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#17221cdd"; ctx.fillRect(-16, -39, 32, 14);
-    ctx.fillStyle = "#fff7e8"; ctx.font = "bold 9px system-ui"; ctx.textAlign = "center"; ctx.fillText(p.position, 0, -29);
+    ctx.fillStyle = "#fff7e8"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center"; ctx.fillText(p.position, 0, -29);
     if (active) {
-      ctx.strokeStyle = contactStunTime > 0 ? "#ff665f" : pressureTime > 0 ? "#f17b72aa" : "#f8e9be66";
+      ctx.strokeStyle = contactStunTime > 0 ? "#d8756d" : pressureTime > 0 ? "#cf6c64aa" : "#f0e2c866";
       ctx.lineWidth = contactStunTime > 0 ? 3 : 2; ctx.setLineDash([6, 7]); ctx.beginPath();
       ctx.arc(0, 0, DEFENDER_PRESSURE_RANGE, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      if (helpCallTime > 0) {
-        ctx.fillStyle = "#fff6be"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center"; ctx.fillText("HELP", 0, -55);
-      }
-      ctx.strokeStyle = "#fff6be88"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 23 + Math.sin(performance.now() / 180) * 2, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#f0e2c866"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 23 + Math.sin(performance.now() / 180) * 2 * visualMotionScale, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = "#fff6be"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center"; ctx.fillText("BALL", 0, 31);
       if (contactStunTime > 0) {
-        ctx.fillStyle = "#ff665f"; ctx.font = "900 17px system-ui";
-        ctx.fillText("!", 22, -24);
+        ctx.fillStyle = "#d8756d"; ctx.font = "900 17px system-ui";
+        ctx.fillText("!", 22, nearTop ? 20 : -24);
       }
     }
-    if (selected) { ctx.fillStyle = "#fff6be"; ctx.font = "bold 9px system-ui"; ctx.textAlign = "center"; ctx.fillText("TARGET", 0, -46); }
-    const staminaY = active ? 39 : 18;
+    if (active && helpCallTime > 0) {
+      ctx.fillStyle = "#fff6be"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
+      ctx.fillText("HELP", nearTop ? labelSide * 24 : 0, nearTop ? 0 : -55);
+    }
+    if (selected) {
+      ctx.fillStyle = "#fff6be"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
+      ctx.fillText("TARGET", nearTop ? labelSide * 64 : 0, nearTop ? 0 : -46);
+    }
+    const staminaY = active
+      ? p.y + 53 > H - 8 ? H - 22 - p.y : 39
+      : 18;
     ctx.fillStyle = "#18241d"; ctx.fillRect(-16, staminaY, 32, 5);
-    ctx.fillStyle = p.stamina > 35 ? "#9bdd85" : "#f1a365";
+    ctx.fillStyle = p.stamina > 35 ? "#87b779" : "#cc8e5b";
     ctx.fillRect(-16, staminaY, 32 * p.stamina / 100, 5);
-    ctx.fillStyle = "#fff7e8"; ctx.font = "7px system-ui"; ctx.textAlign = "center"; ctx.fillText(`${Math.round(p.stamina)}%`, 0, staminaY + 14);
+    ctx.fillStyle = "#fff7e8"; ctx.font = "9px system-ui"; ctx.textAlign = "center"; ctx.fillText(`${Math.round(p.stamina)}%`, 0, staminaY + 14);
     ctx.restore();
   }
   function drawDefender(p, index) {
@@ -1102,29 +1265,32 @@
       }
       ctx.restore();
     }
-    ctx.fillStyle = "#e8665e"; ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 2;
+    ctx.fillStyle = "#c65d57"; ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#ffd8d2"; ctx.beginPath(); ctx.arc(p.x - 4, p.y - 2, 2, 0, Math.PI * 2); ctx.arc(p.x + 4, p.y - 2, 2, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#3a1716"; ctx.fillRect(p.x - 15, p.y - 29, 30, 11);
-    ctx.fillStyle = "#ffe1de"; ctx.font = "bold 8px system-ui"; ctx.textAlign = "center"; ctx.fillText(positions[index], p.x, p.y - 21);
+    ctx.fillStyle = "#ffe1de"; ctx.font = "bold 9px system-ui"; ctx.textAlign = "center"; ctx.fillText(positions[index], p.x, p.y - 21);
     if (p.confusedTime > 0) {
-      ctx.fillStyle = "#fff6be"; ctx.font = "bold 16px system-ui"; ctx.fillText("?", p.x, p.y - 37);
+      ctx.fillStyle = "#fff6be"; ctx.font = "bold 16px system-ui";
+      ctx.fillText("?", p.x, p.y < 52 ? p.y + 28 : p.y - 37);
     } else if (p.burstTime > 0) {
-      ctx.fillStyle = "#ffe2a1"; ctx.font = "bold 15px system-ui"; ctx.fillText("!", p.x, p.y - 37);
+      ctx.fillStyle = "#ffe2a1"; ctx.font = "bold 15px system-ui";
+      ctx.fillText("!", p.x, p.y < 52 ? p.y + 28 : p.y - 37);
     }
   }
   function drawMatchups() {
-    ctx.save(); ctx.strokeStyle = "#f17b7255"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 7]);
+    ctx.save(); ctx.strokeStyle = "#cf6c6455"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 7]);
     for (let i = 0; i < team.length; i++) {
       ctx.beginPath(); ctx.moveTo(team[i].x, team[i].y); ctx.lineTo(defenders[i].x, defenders[i].y); ctx.stroke();
     }
     ctx.restore();
   }
+  // Draw the same basketball seams wherever the ball appears.
   function drawBasketball(x, y, radius, rotation) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(rotation || 0);
     ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
     const leather = ctx.createRadialGradient(-radius * .36, -radius * .4, radius * .08, 0, 0, radius * 1.15);
-    leather.addColorStop(0, "#ffb65c"); leather.addColorStop(.55, "#ed812b"); leather.addColorStop(1, "#b94f20");
+    leather.addColorStop(0, "#eda45b"); leather.addColorStop(.55, "#d97934"); leather.addColorStop(1, "#a85628");
     ctx.fillStyle = leather; ctx.fill();
     ctx.save(); ctx.clip();
     ctx.strokeStyle = "#542819"; ctx.lineWidth = Math.max(1.1, radius * .12); ctx.lineCap = "round";
@@ -1157,7 +1323,7 @@
     const progress = crossoverTime > 0 ? clamp(1 - crossoverTime / CROSSOVER_DURATION, 0, 1) : 1;
     const easedProgress = smoothStep(progress);
     const side = crossoverTime > 0 ? crossoverFromSide + (dribbleSide - crossoverFromSide) * easedProgress : dribbleSide;
-    const bounce = Math.abs(Math.sin(performance.now() / 105)) * 17;
+    const bounce = Math.abs(Math.sin(performance.now() / 105)) * 17 * visualMotionScale;
     const crossoverLift = crossoverTime > 0 ? Math.sin(progress * Math.PI) * 14 : 0;
     drawBasketball(p.x + side * 18, p.y + 13 - bounce - crossoverLift, 10, performance.now() / 150);
   }
@@ -1166,13 +1332,13 @@
     ctx.fillStyle = "#17221cdd"; ctx.fillRect(x - 10, y - 22, 185, 48);
     ctx.fillStyle = "#f3d9b8"; ctx.font = "800 11px system-ui"; ctx.textAlign = "left"; ctx.fillText("STAMINA", x, y - 7);
     ctx.fillStyle = "#38463b"; ctx.fillRect(x, y, width, 9);
-    ctx.fillStyle = p.stamina > 35 ? "#9bdd85" : "#f1a365"; ctx.fillRect(x, y, width * p.stamina / 100, 9);
+    ctx.fillStyle = p.stamina > 35 ? "#87b779" : "#cc8e5b"; ctx.fillRect(x, y, width * p.stamina / 100, 9);
     ctx.fillStyle = "#f3d9b8"; ctx.font = "10px system-ui"; ctx.fillText(`${Math.round(p.stamina)}%`, x + width + 8, y + 9);
     if (pressureTime > .2) {
       ctx.fillStyle = "#17221cdd"; ctx.fillRect(535, y - 22, 160, 48);
       ctx.fillStyle = "#f3d9b8"; ctx.font = "800 11px system-ui"; ctx.fillText("PRESSURE", 545, y - 7);
       ctx.fillStyle = "#38463b"; ctx.fillRect(545, y, 130, 9);
-      ctx.fillStyle = "#f17b72"; ctx.fillRect(545, y, 130 * pressureTime / PRESSURE_LIMIT, 9);
+      ctx.fillStyle = "#cf6c64"; ctx.fillRect(545, y, 130 * pressureTime / PRESSURE_LIMIT, 9);
       ctx.fillStyle = "#f3d9b8"; ctx.font = "10px system-ui"; ctx.fillText(`${pressureTime.toFixed(1)}s / ${PRESSURE_LIMIT.toFixed(1)}s`, 545, y + 24);
     }
   }
@@ -1206,6 +1372,7 @@
     ctx.beginPath(); ctx.ellipse(570, 183, 31, 7, 0, 0, Math.PI); ctx.stroke();
     ctx.restore();
   }
+  // The arc either aims for the rim or goes wide on an airball.
   function getShotArc() {
     const start = { x: 260, y: 408 };
     const rimMiss = shotMissDirection < 0 ? { x: 542, y: 184 } : { x: 598, y: 178 };
@@ -1243,63 +1410,71 @@
     return quadraticPoint(arc.bank, arc.bankControl, arc.end,
       (pathProgress - arc.bankProgress) / (1 - arc.bankProgress));
   }
-  function getShotArcPosition(arc, progress, rimProgress, duration, made, missDropDistance, ballRadius) {
+  // The net cuts most sideways speed, then the ball rolls to a gradual stop.
+  function getBallDropPosition(start, elapsed, velocityX, velocityY, ballRadius, startRotation = 0) {
+    const gravity = 1000, netMomentum = .12, rollFrictionTime = .65, floorY = 456 - ballRadius;
+    const fallDistance = Math.max(0, floorY - start.y);
+    const fallTime = Math.max(0, (-velocityY + Math.sqrt(velocityY * velocityY + 2 * gravity * fallDistance)) / gravity);
+    const rollingVelocityX = velocityX * netMomentum;
+    const horizontalAt = time => start.x + rollingVelocityX * time;
+    const landingX = horizontalAt(fallTime);
+    if (elapsed < fallTime) {
+      const x = horizontalAt(elapsed);
+      return {
+        x,
+        y: start.y + velocityY * elapsed + .5 * gravity * elapsed * elapsed,
+        rotation: startRotation + (x - start.x) / ballRadius
+      };
+    }
+    let bounceTime = elapsed - fallTime;
+    const timeSinceLanding = bounceTime;
+    const impactSpeed = Math.sqrt(velocityY * velocityY + 2 * gravity * fallDistance);
+    for (const bounceFactor of [.24, .05]) {
+      const bounceSpeed = impactSpeed * bounceFactor;
+      const bounceDuration = 2 * bounceSpeed / gravity;
+      if (bounceTime < bounceDuration) {
+        const x = landingX + rollingVelocityX * rollFrictionTime
+          * (1 - Math.exp(-timeSinceLanding / rollFrictionTime));
+        return {
+          x,
+          y: floorY - bounceSpeed * bounceTime + .5 * gravity * bounceTime * bounceTime,
+          rotation: startRotation + (x - start.x) / ballRadius
+        };
+      }
+      bounceTime -= bounceDuration;
+    }
+    const x = landingX + rollingVelocityX * rollFrictionTime
+      * (1 - Math.exp(-timeSinceLanding / rollFrictionTime));
+    return {
+      x,
+      y: floorY,
+      rotation: startRotation + (x - start.x) / ballRadius
+    };
+  }
+  function getShotArcPosition(arc, progress, rimProgress, duration, made, ballRadius, rotationAtRim) {
     const rimTime = duration * rimProgress;
     if (progress <= rimProgress) {
       return getShotArcPoint(arc, progress / rimProgress);
     }
-    const remainingTime = duration - rimTime;
-    const elapsed = Math.min(remainingTime, (progress - rimProgress) * duration);
-    if (!made && shotMissStyle === "rim") {
-      const reboundVelocityX = shotMissDirection < 0 ? -185 : -225;
-      return {
-        x: arc.end.x + reboundVelocityX * elapsed,
-        y: arc.end.y - 250 * elapsed + 500 * elapsed * elapsed
-      };
-    }
+    const elapsed = Math.min(duration - rimTime, (progress - rimProgress) * duration);
     const finalSegmentTime = rimTime * (arc.bank ? 1 - arc.bankProgress : 1);
     const finalControl = arc.bank ? arc.bankControl : arc.control;
     const velocityX = 2 * (arc.end.x - finalControl.x) / finalSegmentTime;
     const velocityY = 2 * (arc.end.y - finalControl.y) / finalSegmentTime;
-    const horizontalDamping = .035;
-    const horizontalAt = time => arc.end.x + velocityX * horizontalDamping * (1 - Math.exp(-time / horizontalDamping));
-    if (made) {
-      const gravity = 1000, floorY = 456 - ballRadius;
-      const fallDistance = Math.max(0, floorY - arc.end.y);
-      const fallTime = Math.max(0, (-velocityY + Math.sqrt(velocityY * velocityY + 2 * gravity * fallDistance)) / gravity);
-      const landingX = horizontalAt(fallTime);
-      if (elapsed < fallTime) {
+    if (!made) {
+      if (shotMissStyle === "rim") {
+        const reboundVelocityX = shotMissDirection < 0 ? -185 : -225;
         return {
-          x: horizontalAt(elapsed),
-          y: arc.end.y + velocityY * elapsed + .5 * gravity * elapsed * elapsed
+          x: arc.end.x + reboundVelocityX * elapsed,
+          y: arc.end.y - 250 * elapsed + 500 * elapsed * elapsed
         };
       }
-      let bounceTime = elapsed - fallTime;
-      const timeSinceLanding = bounceTime;
-      const impactSpeed = Math.sqrt(velocityY * velocityY + 2 * gravity * fallDistance);
-      for (const bounceFactor of [.3, .08]) {
-        const bounceSpeed = impactSpeed * bounceFactor;
-        const bounceDuration = 2 * bounceSpeed / gravity;
-        if (bounceTime < bounceDuration) {
-          return {
-            x: landingX + Math.sign(velocityX || 1) * clamp(Math.abs(velocityX) * .035, 8, 24)
-              * (1 - Math.exp(-timeSinceLanding / .24)),
-            y: floorY - bounceSpeed * bounceTime + .5 * gravity * bounceTime * bounceTime
-          };
-        }
-        bounceTime -= bounceDuration;
-      }
       return {
-        x: landingX + Math.sign(velocityX || 1) * clamp(Math.abs(velocityX) * .035, 8, 24)
-          * (1 - Math.exp(-timeSinceLanding / .24)),
-        y: floorY
+        x: arc.end.x + velocityX * elapsed,
+        y: arc.end.y + velocityY * elapsed + 500 * elapsed * elapsed
       };
     }
-    const accelerationY = 2 * (missDropDistance - velocityY * remainingTime) / (remainingTime * remainingTime);
-    return {
-      x: horizontalAt(elapsed),
-      y: arc.end.y + velocityY * elapsed + .5 * accelerationY * elapsed * elapsed
-    };
+    return getBallDropPosition(arc.end, elapsed, velocityX, velocityY, ballRadius, rotationAtRim);
   }
   function drawArcTrail(arc, progress, strokeStyle, width, glowColor) {
     const trailProgress = clamp(progress, 0, 1);
@@ -1316,22 +1491,29 @@
     ctx.stroke();
     ctx.restore();
   }
-  function drawSideViewShooter(p, x, y, groundY, handTarget, offHandTarget, elbowLift = 0) {
+  function drawSideViewShooter(p, x, y, groundY, handTarget, offHandTarget, elbowLift = 0, showShadow = true, dramaticArms = false) {
     const height = Math.max(0, groundY - y);
-    ctx.fillStyle = "#18241d66";
-    ctx.beginPath(); ctx.ellipse(x, groundY + 10, 30 - Math.min(height, 100) * .1, 8, 0, 0, Math.PI * 2); ctx.fill();
+    if (showShadow) {
+      ctx.fillStyle = "#18241d66";
+      ctx.beginPath(); ctx.ellipse(x, groundY + 10, 30 - Math.min(height, 100) * .1, 8, 0, 0, Math.PI * 2); ctx.fill();
+    }
     const arms = [];
     if (handTarget) arms.push({ shoulder: { x: x + 8, y: y - 5 }, elbow: { x: x + 17, y: y - 19 - elbowLift }, hand: handTarget });
     if (offHandTarget) arms.push({ shoulder: { x: x - 8, y: y - 5 }, elbow: { x: x - 20, y: y - 19 - elbowLift }, hand: offHandTarget });
     if (arms.length) {
       ctx.lineCap = "round";
       for (const arm of arms) {
-        ctx.strokeStyle = "#18241d"; ctx.lineWidth = 7;
+        ctx.save();
+        if (dramaticArms) {
+          ctx.shadowColor = "#8fc7f2"; ctx.shadowBlur = 8 * visualMotionScale;
+        }
+        ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 7;
         ctx.beginPath(); ctx.moveTo(arm.shoulder.x, arm.shoulder.y); ctx.lineTo(arm.elbow.x, arm.elbow.y);
         ctx.lineTo(arm.hand.x, arm.hand.y); ctx.stroke();
-        ctx.strokeStyle = p.color; ctx.lineWidth = 4;
+        ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(arm.shoulder.x, arm.shoulder.y); ctx.lineTo(arm.elbow.x, arm.elbow.y);
         ctx.lineTo(arm.hand.x, arm.hand.y); ctx.stroke();
+        ctx.restore();
       }
       ctx.lineCap = "butt";
     }
@@ -1339,28 +1521,33 @@
     ctx.beginPath(); ctx.moveTo(x, y - 24); ctx.lineTo(x + 20, y + 15);
     ctx.lineTo(x - 20, y + 15); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
+  // Each shot animation has its own pose, but they share the same ball path.
   function drawJumpShotFlight(p) {
     const progress = clamp(flightTime / flightDuration, 0, 1);
     const arc = getShotArc();
     const rimProgress = .38;
-    const ball = getShotArcPosition(arc, progress, rimProgress, flightDuration, shotMade, 24, 12);
+    const ball = getShotArcPosition(arc, progress, rimProgress, flightDuration, shotMade, 12,
+      flightDuration * rimProgress * 7);
     const jump = Math.sin(Math.PI * clamp(flightTime / .34, 0, 1)) * 34;
     const release = smoothStep(clamp(flightTime / .12, 0, 1));
     const shootingHand = { x: 252 + release * 6, y: 406 - jump - release * 20 };
     const guideHand = { x: shootingHand.x - 8, y: shootingHand.y + 2 };
     drawSideViewShooter(p, 220, 441 - jump, 456, shootingHand, guideHand, release * 10);
     drawArcTrail(arc, progress / rimProgress, shotMade ? "#b8ed9177" : "#f7d89477", 3);
-    drawBasketball(ball.x, ball.y, 12, flightTime * 7);
+    drawBasketball(ball.x, ball.y, 12, ball.rotation === undefined ? flightTime * 7 : ball.rotation);
     if (shotMade || shotMissStyle === "rim") drawSideViewRimFront();
     ctx.fillStyle = "#d9e3d7"; ctx.font = "800 14px system-ui"; ctx.textAlign = "center";
-    ctx.fillText(shotBanked ? "BANK SHOT" : "JUMP SHOT", W / 2, 565);
+    const label = shotMade ? shotBanked ? "BANK SHOT" : "JUMP SHOT"
+      : shotMissStyle === "airball" ? "AIRBALL!" : "RIM OUT";
+    ctx.fillText(label, W / 2, 565);
   }
+  // A block sends the ball away from the shooter, then lets it fall and bounce.
   function drawBlockedShot(p) {
     const progress = clamp(flightTime / flightDuration, 0, 1);
     const layup = blockedShotStyle === "layup";
     const approach = smoothStep(clamp(progress / .4, 0, 1));
     const shooterX = layup ? 390 + 58 * approach : 220;
-    const shooterRise = layup ? Math.sin(approach * Math.PI) * 58 : Math.sin(approach * Math.PI) * 26;
+    const shooterRise = Math.sin(Math.PI * clamp(progress / .8, 0, 1)) * (layup ? 58 : 26);
     const shooterY = 441 - shooterRise;
     const defenderStartX = layup ? 610 : 510;
     const blockX = layup ? 520 : 424;
@@ -1370,15 +1557,20 @@
     const start = layup ? { x: shooterX + 28, y: shooterY - 44 } : { x: 260, y: 408 };
     const blockPoint = layup ? { x: blockX, y: 218 } : { x: blockX, y: 238 };
     const flightArc = quadraticPoint(start, { x: (start.x + blockPoint.x) / 2, y: 112 }, blockPoint, approach);
-    const deflection = smoothStep(clamp((progress - .4) / .3, 0, 1));
-    const deflectedBall = quadraticPoint(blockPoint,
-      { x: blockPoint.x - 26, y: blockPoint.y + 92 },
-      { x: blockPoint.x - 76, y: blockPoint.y + 130 }, deflection);
-    const ball = progress < .4 ? flightArc : deflectedBall;
+    const deflectionControl = { x: blockPoint.x - 26, y: blockPoint.y + 92 };
+    const deflectionEnd = { x: blockPoint.x - 76, y: blockPoint.y + 130 };
+    const deflection = clamp((progress - .4) / .3, 0, 1);
+    const deflectedBall = quadraticPoint(blockPoint, deflectionControl, deflectionEnd, deflection);
+    const deflectionDuration = flightDuration * .3;
+    const ball = progress < .4 ? flightArc
+      : progress < .7 ? deflectedBall
+        : getBallDropPosition(deflectionEnd, (progress - .7) * flightDuration,
+          2 * (deflectionEnd.x - deflectionControl.x) / deflectionDuration,
+        2 * (deflectionEnd.y - deflectionControl.y) / deflectionDuration, 12, flightDuration * .7 * 7);
     const flex = smoothStep(clamp((progress - .55) / .2, 0, 1));
     const blockReach = smoothStep(clamp((progress - .1) / .28, 0, 1)) * (1 - flex);
-    const shake = progress > .48 ? Math.sin(performance.now() / 28) * 3 : 0;
-    const blockerColor = shotBlocker ? shotBlocker.color : "#f17b72";
+    const shake = progress > .48 ? Math.sin(performance.now() / 28) * 3 * visualMotionScale : 0;
+    const blockerColor = shotBlocker ? shotBlocker.color : "#cf6c64";
     const elbowOffset = 18 + 7 * flex;
     const elbowY = defenderY - 16 - 14 * blockReach - 4 * flex;
     const handOffset = 3 + 5 * blockReach + 12 * flex;
@@ -1392,29 +1584,29 @@
 
     ctx.fillStyle = "#18241d66";
     ctx.beginPath(); ctx.ellipse(defenderX, 456, 25, 7, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 8; ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(defenderX - 11, defenderY - 12); ctx.lineTo(defenderX - elbowOffset, elbowY); ctx.lineTo(defenderX - handOffset, handY);
     ctx.moveTo(defenderX + 11, defenderY - 12); ctx.lineTo(defenderX + elbowOffset, elbowY); ctx.lineTo(defenderX + handOffset, handY);
     ctx.stroke();
-    ctx.strokeStyle = blockerColor; ctx.lineWidth = 4;
+    ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(defenderX - 11, defenderY - 12); ctx.lineTo(defenderX - elbowOffset, elbowY); ctx.lineTo(defenderX - handOffset, handY);
     ctx.moveTo(defenderX + 11, defenderY - 12); ctx.lineTo(defenderX + elbowOffset, elbowY); ctx.lineTo(defenderX + handOffset, handY);
     ctx.stroke();
     ctx.fillStyle = blockerColor; ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(defenderX, defenderY - 7, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = blockerColor;
+    ctx.fillStyle = ARM_COLOR;
     ctx.beginPath(); ctx.arc(defenderX - handOffset, handY, 5, 0, Math.PI * 2);
     ctx.arc(defenderX + handOffset, handY, 5, 0, Math.PI * 2); ctx.fill();
 
     drawSideViewShooter(p, shooterX + shake, shooterY, 456, null);
-    ctx.strokeStyle = "#18241d"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 6; ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(shooterX - 10 + shake, shooterY - 5); ctx.lineTo(shooterX - 22 + shake, shooterY + 9);
     ctx.moveTo(shooterX + 10 + shake, shooterY - 5); ctx.lineTo(shooterX + 22 + shake, shooterY + 9);
     ctx.stroke();
-    ctx.strokeStyle = p.color; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 3; ctx.stroke();
 
     const impact = clamp(1 - Math.abs(progress - .4) / .12, 0, 1);
     if (impact > 0) {
@@ -1429,19 +1621,20 @@
       }
       ctx.restore();
     }
-    drawBasketball(ball.x, ball.y, 12, flightTime * 7);
+    drawBasketball(ball.x, ball.y, 12, ball.rotation === undefined ? flightTime * 7 : ball.rotation);
     ctx.fillStyle = "#fff2c7"; ctx.font = "900 14px system-ui"; ctx.textAlign = "center";
     ctx.fillText(progress < .4 ? "BLOCK" : "YOU GOT DENIED!", W / 2, 565);
   }
   function getLayupPose(elapsed) {
     const approach = smoothStep(clamp(elapsed / .24, 0, 1));
-    const leap = smoothStep(clamp((elapsed - .12) / .3, 0, 1));
-    const landing = smoothStep(clamp((elapsed - .5) / .22, 0, 1));
+    const drive = smoothStep(clamp((elapsed - .12) / .3, 0, 1));
+    const jump = Math.sin(Math.PI * clamp((elapsed - .12) / .6, 0, 1));
     return {
-      x: 390 + 58 * approach + 74 * leap,
-      y: 441 - 112 * leap * (1 - landing)
+      x: 390 + 58 * approach + 74 * drive,
+      y: 441 - 112 * jump
     };
   }
+  // The layup gathers, takes off, releases near the hoop, and follows its shot arc.
   function drawLayupFlight(p) {
     const releaseTime = .38;
     const pose = getLayupPose(flightTime);
@@ -1468,103 +1661,252 @@
     const airProgress = clamp((flightTime - releaseTime) / airDuration, 0, 1);
     const airRimProgress = rimProgress;
     const ball = flightTime < releaseTime ? hand
-      : getShotArcPosition(arc, airProgress, airRimProgress, airDuration, shotMade, 24, 12);
-    const shootingHand = flightTime < releaseTime ? hand : { x: pose.x + 28, y: pose.y - 44 };
+      : getShotArcPosition(arc, airProgress, airRimProgress, airDuration, shotMade, 12,
+        (releaseTime + airDuration * airRimProgress) * 7);
+    const shootingHand = flightTime < releaseTime ? hand : { x: pose.x + 28, y: pose.y - 28 };
     drawSideViewShooter(p, pose.x, pose.y, 456, shootingHand);
     drawArcTrail(arc, airProgress / airRimProgress, "#f7d89477", 3);
-    drawBasketball(ball.x, ball.y, 12, flightTime * 7);
+    drawBasketball(ball.x, ball.y, 12, ball.rotation === undefined ? flightTime * 7 : ball.rotation);
     if (shotMade || shotMissStyle === "rim") drawSideViewRimFront();
     ctx.fillStyle = "#d9e3d7"; ctx.font = "800 14px system-ui"; ctx.textAlign = "center";
-    ctx.fillText(shotMade ? shotBanked ? "BANK SHOT · +2" : "LAYUP · +2" : "LAYUP", W / 2, 565);
+    const label = shotMade ? shotBanked ? "BANK SHOT · +2" : "LAYUP · +2"
+      : shotMissStyle === "airball" ? "AIRBALL!" : "LAYUP";
+    ctx.fillText(label, W / 2, 565);
   }
-  function drawCinematicFrame(caption) {
-    const vignette = ctx.createRadialGradient(W / 2, H / 2, 180, W / 2, H / 2, 560);
-    vignette.addColorStop(0, "#06100c00"); vignette.addColorStop(.7, "#06100c18"); vignette.addColorStop(1, "#06100c99");
-    ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#09120f"; ctx.fillRect(0, 0, W, 34); ctx.fillRect(0, H - 34, W, 34);
-    ctx.fillStyle = "#fff2c7"; ctx.font = "900 13px system-ui"; ctx.textAlign = "center";
-    ctx.fillText("THREE POINTER", W / 2, 22);
-    ctx.font = "800 13px system-ui";
-    ctx.fillText(caption, W / 2, H - 12);
+  function getFloaterPose(elapsed) {
+    const gather = smoothStep(clamp(elapsed / .3, 0, 1));
+    const jump = Math.sin(Math.PI * clamp(elapsed / .7, 0, 1));
+    return { x: 340 + 55 * gather, y: 441 - 42 * jump };
+  }
+  // A floater gets over the defender with a soft, high arc instead of a layup.
+  function drawFloaterFlight(p) {
+    const releaseTime = .3;
+    const pose = getFloaterPose(flightTime);
+    const releasePose = getFloaterPose(releaseTime);
+    const hand = { x: pose.x + 28, y: pose.y - 34 };
+    const arcStart = { x: releasePose.x + 28, y: releasePose.y - 34 };
+    const target = shotMade ? { x: 570, y: 176 }
+      : shotMissStyle === "airball"
+        ? shotMissDirection < 0 ? { x: 512, y: 220 } : { x: 628, y: 155 }
+        : shotMissDirection < 0 ? { x: 542, y: 184 } : { x: 598, y: 178 };
+    const arc = { start: arcStart, control: { x: 462, y: 48 }, end: target };
+    const airDuration = flightDuration - releaseTime;
+    const airProgress = clamp((flightTime - releaseTime) / airDuration, 0, 1);
+    const rimProgress = .45;
+    const ball = flightTime < releaseTime ? hand
+      : getShotArcPosition(arc, airProgress, rimProgress, airDuration, shotMade, 12,
+        (releaseTime + airDuration * rimProgress) * 7);
+    const release = smoothStep(clamp((flightTime - .08) / .26, 0, 1));
+    const shootingHand = flightTime < releaseTime ? hand : { x: pose.x + 30, y: pose.y - 52 };
+    drawSideViewShooter(p, pose.x, pose.y, 456, shootingHand, null, release * 14);
+    drawArcTrail(arc, airProgress / rimProgress, shotMade ? "#b8ed9177" : "#f7d89477", 3);
+    drawBasketball(ball.x, ball.y, 12, ball.rotation === undefined ? flightTime * 7 : ball.rotation);
+    if (shotMade || shotMissStyle === "rim") drawSideViewRimFront();
+    ctx.fillStyle = "#d9e3d7"; ctx.font = "800 14px system-ui"; ctx.textAlign = "center";
+    const label = shotMade ? "FLOATER · +2"
+      : shotMissStyle === "airball" ? "AIRBALL!" : "FLOATER";
+    ctx.fillText(label, W / 2, 565);
+  }
+  function drawCinematicFrame(progress, rimProgress, made) {
+    const approach = smoothStep(clamp(progress / rimProgress, 0, 1));
+    const reveal = made ? smoothStep(clamp((progress - rimProgress) / .38, 0, 1)) : 0;
+    const edgeShade = .34 + approach * .12 - reveal * .2;
+    const darkness = ctx.createLinearGradient(0, 0, W, H);
+    darkness.addColorStop(0, `rgba(1, 3, 8, ${edgeShade + .24})`);
+    darkness.addColorStop(.5, `rgba(1, 3, 8, ${edgeShade})`);
+    darkness.addColorStop(1, `rgba(1, 3, 8, ${edgeShade + .24})`);
+    ctx.fillStyle = darkness; ctx.fillRect(0, 0, W, H);
+    const impact = made ? clamp((progress - rimProgress) / .18, 0, 1) : 0;
+    const flash = made && progress >= rimProgress ? (1 - impact) * (1 - impact) * visualMotionScale : 0;
+    if (flash > 0) {
+      ctx.fillStyle = `rgba(255, 239, 205, ${flash * .18})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+  function getThreePointerTiming() {
+    const chargeTime = Math.min(.72, flightDuration * .17);
+    const airDuration = flightDuration - chargeTime;
+    const airRimProgress = .39;
+    return {
+      chargeTime,
+      airDuration,
+      airRimProgress,
+      rimProgress: (chargeTime + airDuration * airRimProgress) / flightDuration
+    };
+  }
+  function drawThreePointerChargeEffect(ball, charge) {
+    const time = performance.now() / 90;
+    const sparks = [
+      { x: -21, y: -8, dx: -1, dy: -1 },
+      { x: 22, y: -12, dx: 1, dy: -1 },
+      { x: -17, y: 16, dx: -1, dy: 1 },
+      { x: 20, y: 14, dx: 1, dy: 1 }
+    ];
+    ctx.save();
+    ctx.strokeStyle = "#b8dcff"; ctx.lineWidth = 1.2; ctx.lineCap = "round";
+    ctx.shadowColor = "#75baff"; ctx.shadowBlur = 5 * visualMotionScale;
+    for (let i = 0; i < sparks.length; i++) {
+      const spark = sparks[i];
+      const pulse = .55 + .45 * Math.sin(time + i * 2.1);
+      const x = ball.x + spark.x, y = ball.y + spark.y + Math.sin(time * 1.4 + i) * 2;
+      ctx.globalAlpha = (.12 + charge * .24) * pulse * visualMotionScale;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + spark.dx * 3, y + spark.dy * 2);
+      ctx.lineTo(x + spark.dx * 7, y + spark.dy * 1);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawThreePointerAirTrails(arc, progress) {
+    if (progress <= 0) return;
+    const point = getShotArcPoint(arc, progress);
+    const previous = getShotArcPoint(arc, Math.max(0, progress - .035));
+    const angle = Math.atan2(point.y - previous.y, point.x - previous.x);
+    const directionX = Math.cos(angle), directionY = Math.sin(angle);
+    const normalX = -directionY, normalY = directionX;
+    ctx.save();
+    ctx.globalAlpha = .14 * visualMotionScale;
+    ctx.strokeStyle = "#d4e6f4"; ctx.lineWidth = 1; ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      const offset = (i - 1) * 7;
+      const length = 18 + i * 7;
+      const startX = point.x - directionX * 5 + normalX * offset;
+      const startY = point.y - directionY * 5 + normalY * offset;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(startX - directionX * length, startY - directionY * length);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
   function drawThreePointCelebration(p, progress) {
-    ctx.fillStyle = "#13231c"; ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W / 2, 340, 25, W / 2, 340, 360);
-    glow.addColorStop(0, "#f5cf7240"); glow.addColorStop(1, "#f5cf7200");
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    const atmosphere = ctx.createLinearGradient(0, 0, W, H);
+    atmosphere.addColorStop(0, "#03060b");
+    atmosphere.addColorStop(.55, "#111820");
+    atmosphere.addColorStop(1, "#05070b");
+    ctx.fillStyle = atmosphere; ctx.fillRect(0, 0, W, H);
     const celebration = clamp((progress - .78) / .22, 0, 1);
     const hop = Math.sin(celebration * Math.PI) * 10;
     const centerX = W / 2, centerY = 388 - hop;
-    ctx.strokeStyle = "#18241d"; ctx.lineWidth = 18; ctx.lineCap = "round";
+    const armLift = smoothStep(celebration) * 18;
+    ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 18; ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(centerX - 40, centerY - 38); ctx.lineTo(centerX - 84, centerY - 126);
-    ctx.moveTo(centerX + 40, centerY - 38); ctx.lineTo(centerX + 84, centerY - 126);
+    ctx.moveTo(centerX - 40, centerY - 38); ctx.lineTo(centerX - 84, centerY - 126 - armLift);
+    ctx.moveTo(centerX + 40, centerY - 38); ctx.lineTo(centerX + 84, centerY - 126 - armLift);
     ctx.stroke();
-    ctx.strokeStyle = p.color; ctx.lineWidth = 11;
+    ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 11;
     ctx.beginPath();
-    ctx.moveTo(centerX - 40, centerY - 38); ctx.lineTo(centerX - 84, centerY - 126);
-    ctx.moveTo(centerX + 40, centerY - 38); ctx.lineTo(centerX + 84, centerY - 126);
+    ctx.moveTo(centerX - 40, centerY - 38); ctx.lineTo(centerX - 84, centerY - 126 - armLift);
+    ctx.moveTo(centerX + 40, centerY - 38); ctx.lineTo(centerX + 84, centerY - 126 - armLift);
     ctx.stroke(); ctx.lineCap = "butt";
     ctx.fillStyle = p.color; ctx.strokeStyle = "#18241d"; ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.moveTo(centerX, centerY - 94); ctx.lineTo(centerX + 78, centerY + 36);
     ctx.lineTo(centerX - 78, centerY + 36); ctx.closePath(); ctx.fill(); ctx.stroke();
-    for (let i = 0; i < 12; i++) {
-      const angle = i * Math.PI / 6 + performance.now() / 1200;
-      const radius = 145 + Math.sin(performance.now() / 180 + i) * 12;
-      const x = centerX + Math.cos(angle) * radius;
-      const y = centerY - 35 + Math.sin(angle) * radius * .65;
-      ctx.fillStyle = i % 2 ? "#ffe8a0" : "#b8ed91";
-      ctx.fillRect(x, y, 5, 5);
+    ctx.save();
+    ctx.globalAlpha = celebration * visualMotionScale;
+    ctx.strokeStyle = "#d9c68f"; ctx.lineWidth = 2;
+    for (let i = 0; i < 5; i++) {
+      const offset = 92 + i * 31 + celebration * 18;
+      const height = 88 + (i % 3) * 32;
+      ctx.beginPath();
+      ctx.moveTo(centerX - offset, centerY - height);
+      ctx.lineTo(centerX - offset - 30, centerY - height - 42);
+      ctx.moveTo(centerX + offset, centerY - height + 12);
+      ctx.lineTo(centerX + offset + 30, centerY - height - 28);
+      ctx.stroke();
     }
-    drawCinematicFrame(shotBanked ? "BANK SHOT · +3"
-      : shotBucketCallout ? "BUCKETS! · +3"
-        : shotType === "SWISH!" ? "SWISH! · +3" : "THREE POINTER · +3");
+    ctx.restore();
+    drawCinematicFrame(progress, getThreePointerTiming().rimProgress, true);
   }
   function drawCinematicThreePointer(p) {
     const progress = clamp(flightTime / flightDuration, 0, 1);
+    const atmosphere = ctx.createLinearGradient(0, 0, 0, H);
+    atmosphere.addColorStop(0, "#03060b");
+    atmosphere.addColorStop(.64, "#0b1118");
+    atmosphere.addColorStop(.65, "#10151c");
+    atmosphere.addColorStop(1, "#06090e");
+    ctx.fillStyle = atmosphere; ctx.fillRect(0, 0, W, H);
     if (shotMade && progress >= .78) {
       drawThreePointCelebration(p, progress);
       return;
     }
+    const timing = getThreePointerTiming();
     const arc = getShotArc();
-    const rimProgress = .36;
-    const flightProgress = clamp(progress / rimProgress, 0, 1);
-    const trailEnd = getShotArcPoint(arc, flightProgress);
+    const shooterX = 140, shotStartX = 180;
+    const chargeProgress = clamp(flightTime / timing.chargeTime, 0, 1);
+    const timeAfterRelease = Math.max(0, flightTime - timing.chargeTime);
+    const airProgress = clamp(timeAfterRelease / timing.airDuration, 0, 1);
+    const flightProgress = clamp(airProgress / timing.airRimProgress, 0, 1);
+    const rimProgress = timing.rimProgress;
+    const crouch = Math.sin(chargeProgress * Math.PI) * 7;
+    const jump = smoothStep(clamp((chargeProgress - .32) / .68, 0, 1));
+    const landing = smoothStep(clamp((timeAfterRelease - .2) / .55, 0, 1));
+    const shooterY = flightTime < timing.chargeTime
+      ? 441 + crouch - jump * 70
+      : 441 - 70 + landing * 70;
+    const gather = smoothStep(clamp((chargeProgress - .08) / .72, 0, 1));
+    const chargedBall = { x: shotStartX - 8 + 8 * gather, y: 408 - 48 * gather };
+    const releaseFollow = smoothStep(clamp(timeAfterRelease / .2, 0, 1));
+    const handTarget = flightTime < timing.chargeTime
+      ? chargedBall
+      : { x: shotStartX + 18 * releaseFollow, y: 360 - 32 * releaseFollow };
+    const guideHand = flightTime < timing.chargeTime
+      ? { x: chargedBall.x - 36, y: chargedBall.y + 8 }
+      : { x: shotStartX - 36 - 12 * releaseFollow, y: shooterY - 22 };
+    arc.start = { x: shotStartX, y: 360 };
     const ballRadius = 12 + 4 * progress;
-    const ball = getShotArcPosition(arc, progress, rimProgress, flightDuration, shotMade, 24, ballRadius);
-    const trailFade = progress <= rimProgress ? 1 : 1 - .75 * smoothStep((progress - rimProgress) / .1);
-    const zoom = 1.08 + .14 * progress;
+    const ball = flightTime < timing.chargeTime ? chargedBall
+      : getShotArcPosition(arc, airProgress, timing.airRimProgress, timing.airDuration, shotMade, ballRadius,
+        timing.airDuration * timing.airRimProgress * 7);
+    const trailFade = airProgress <= timing.airRimProgress
+      ? 1 : 1 - .75 * smoothStep((airProgress - timing.airRimProgress) / .1);
+    const chargePushIn = flightTime < timing.chargeTime
+      ? smoothStep(clamp((chargeProgress - .2) / .8, 0, 1))
+      : 0;
+    const zoom = 1 + (.56 * chargePushIn + .09 * progress) * visualMotionScale;
+    const cameraTarget = flightTime < timing.chargeTime ? { x: shooterX + 30, y: 370 } : ball;
     ctx.save();
-    ctx.translate(W / 2, H * .48); ctx.scale(zoom, zoom); ctx.translate(-ball.x, -ball.y);
-    ctx.strokeStyle = "#f3d9b8"; ctx.lineWidth = 3;
+    ctx.translate(W / 2, H * .48); ctx.scale(zoom, zoom); ctx.translate(-cameraTarget.x, -cameraTarget.y);
+    ctx.strokeStyle = "#71809255"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, 456); ctx.lineTo(W, 456); ctx.stroke();
-    const spotlight = ctx.createRadialGradient(570, 185, 15, 570, 185, 250);
-    spotlight.addColorStop(0, "#ffe8a018"); spotlight.addColorStop(1, "#ffe8a000");
-    ctx.fillStyle = spotlight; ctx.fillRect(300, 0, 460, 450);
     drawSideViewHoop();
-    const trailGradient = ctx.createLinearGradient(arc.start.x, arc.start.y, trailEnd.x, trailEnd.y);
-    trailGradient.addColorStop(0, "#66aaff20");
-    trailGradient.addColorStop(.58, "#72b7ff55");
-    trailGradient.addColorStop(1, "#b9dcffbb");
-    ctx.save(); ctx.globalAlpha = trailFade;
-    drawArcTrail(arc, flightProgress, trailGradient, 5, "#69aefe");
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = trailFade;
-    for (let i = 4; i > 0; i--) {
-      const trailProgress = Math.max(0, flightProgress - i * .025);
-      const trail = getShotArcPoint(arc, trailProgress);
-      ctx.fillStyle = `rgba(130, 190, 255, ${.08 + (4 - i) * .08})`;
-      ctx.beginPath(); ctx.arc(trail.x, trail.y, 2 + (4 - i) * .6, 0, Math.PI * 2); ctx.fill();
+    drawSideViewShooter(p, shooterX, shooterY, 456, handTarget, guideHand,
+      flightTime < timing.chargeTime ? chargeProgress * 12 : 10 * (1 - releaseFollow) + 4,
+      false, true);
+    if (flightTime < timing.chargeTime) {
+      drawThreePointerChargeEffect(ball, chargeProgress);
+    } else {
+      const releaseFlash = clamp(1 - timeAfterRelease / .14, 0, 1);
+      if (releaseFlash > 0) {
+        ctx.save();
+        ctx.globalAlpha = releaseFlash * visualMotionScale;
+        ctx.translate(ball.x, ball.y); ctx.rotate(-.45);
+        ctx.strokeStyle = "#fff4d0"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-38, 0); ctx.lineTo(38, 0); ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(-28, -10); ctx.lineTo(23, -10);
+        ctx.moveTo(-21, 12); ctx.lineTo(31, 12); ctx.stroke();
+        ctx.restore();
+      }
+      const trailEnd = getShotArcPoint(arc, flightProgress);
+      const trailGradient = ctx.createLinearGradient(arc.start.x, arc.start.y, trailEnd.x, trailEnd.y);
+      trailGradient.addColorStop(0, "#66aaff20");
+      trailGradient.addColorStop(.58, "#72b7ff55");
+      trailGradient.addColorStop(1, "#b9dcffbb");
+      ctx.save(); ctx.globalAlpha = trailFade;
+      drawArcTrail(arc, flightProgress, trailGradient, 5, "#69aefe");
+      ctx.restore();
+      if (airProgress <= timing.airRimProgress) drawThreePointerAirTrails(arc, flightProgress);
     }
-    ctx.restore();
     ctx.save(); ctx.shadowColor = "#72b7ff88"; ctx.shadowBlur = 16;
-    drawBasketball(ball.x, ball.y, ballRadius, flightTime * 7);
+    drawBasketball(ball.x, ball.y, ballRadius,
+      ball.rotation === undefined ? flightTime * 7 : ball.rotation);
     ctx.restore();
     if (shotMade || shotMissStyle === "rim") drawSideViewRimFront();
     ctx.restore();
-    drawCinematicFrame(progress < rimProgress ? "RIM IN SIGHT…"
-      : shotBanked ? "BANK SHOT · +3" : shotBucketCallout ? "BUCKETS! · +3" : "THREE POINTER · +3");
+    drawCinematicFrame(progress, rimProgress, shotMade);
   }
   function drawClosingPressure(viewMode) {
     if (viewMode !== "shoot") return;
@@ -1573,12 +1915,12 @@
     const markerX = 220 + Math.cos(shotApproachAngle) * radius;
     const markerY = 441 + Math.sin(shotApproachAngle) * radius;
     ctx.save();
-    ctx.strokeStyle = "#f17b72cc";
+    ctx.strokeStyle = "#cf6c64cc";
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 6]);
     ctx.beginPath(); ctx.arc(220, 441, radius, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#ff8176";
+    ctx.fillStyle = "#d8756d";
     ctx.beginPath(); ctx.arc(markerX, markerY, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#ffd8d2";
     ctx.font = "800 9px system-ui";
@@ -1606,7 +1948,7 @@
     ctx.beginPath();
     ctx.moveTo(playerX, playerY - 22); ctx.lineTo(playerX + 20, playerY + 15);
     ctx.lineTo(playerX - 20, playerY + 15); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#e8665e"; ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 2;
+    ctx.fillStyle = "#c65d57"; ctx.strokeStyle = "#702c2b"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(defenderX, defenderY, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#ffd8d2";
     ctx.beginPath();
@@ -1631,8 +1973,8 @@
       ctx.restore();
       ctx.save();
       ctx.globalAlpha = Math.min(1, snatch * 2);
-      ctx.shadowColor = "#ff665f"; ctx.shadowBlur = 12;
-      ctx.fillStyle = "#ff665f"; ctx.font = "900 38px system-ui"; ctx.textAlign = "center";
+      ctx.shadowColor = "#d8756d"; ctx.shadowBlur = 8;
+      ctx.fillStyle = "#d8756d"; ctx.font = "900 38px system-ui"; ctx.textAlign = "center";
       ctx.fillText("!", playerX, playerY - 33);
       ctx.restore();
     }
@@ -1640,28 +1982,34 @@
     ctx.fillText(snatch > .8 ? "POKED AWAY!" : "DEFENDER SWIPES THE BALL!", W / 2, 565);
   }
   function getDunkImpactProgress() {
-    return dunkStyle === "skyfall" ? .78 : dunkStyle === "windmill" ? .74 : .70;
+    return dunkStyle === "starfall" ? STARFALL_BALL_IMPACT_PROGRESS : dunkStyle === "windmill" ? .74 : .70;
   }
+  // The burst and title are timed around the moment the ball reaches the rim.
   function drawDunkImpact(progress, title) {
-    const impact = clamp(1 - Math.abs(progress - getDunkImpactProgress()) / .12, 0, 1);
+    const impactWindow = dunkStyle === "starfall" ? .18 : .12;
+    const impact = clamp(1 - Math.abs(progress - getDunkImpactProgress()) / impactWindow, 0, 1);
     if (impact <= 0) return;
     ctx.save();
-    ctx.globalAlpha = impact;
-    ctx.fillStyle = "#fff2c722"; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "#fff0b5"; ctx.lineWidth = 4;
+    ctx.globalAlpha = impact * (dunkStyle === "starfall" ? visualMotionScale : 1);
+    ctx.fillStyle = dunkStyle === "starfall" ? "#fff2c255" : "#fff2c722";
+    if (dunkStyle === "starfall") ctx.fillRect(-400, -400, W + 800, H + 800);
+    else ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#fff0b5"; ctx.lineWidth = dunkStyle === "starfall" ? 6 : 4;
     for (let i = 0; i < 18; i++) {
       const angle = i * Math.PI / 9;
       ctx.beginPath();
       ctx.moveTo(570 + Math.cos(angle) * 24, 185 + Math.sin(angle) * 24);
-      ctx.lineTo(570 + Math.cos(angle) * (48 + impact * 42), 185 + Math.sin(angle) * (48 + impact * 42));
+      ctx.lineTo(570 + Math.cos(angle) * (48 + impact * (dunkStyle === "starfall" ? 82 : 42)),
+        185 + Math.sin(angle) * (48 + impact * (dunkStyle === "starfall" ? 82 : 42)));
       ctx.stroke();
     }
     ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(570, 185, 32 + impact * 38, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(570, 185, 32 + impact * (dunkStyle === "starfall" ? 62 : 38), 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
 
     ctx.save();
-    ctx.translate(W / 2, 520); ctx.rotate((progress - getDunkImpactProgress()) * .45);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.translate(W / 2, H - 150); ctx.rotate((progress - getDunkImpactProgress()) * .45);
     ctx.scale(.84 + impact * .2, .84 + impact * .2);
     const textGradient = ctx.createLinearGradient(0, -30, 0, 22);
     textGradient.addColorStop(0, "#fffad8"); textGradient.addColorStop(.52, "#ffd567"); textGradient.addColorStop(1, "#ff7347");
@@ -1671,53 +2019,105 @@
     ctx.fillStyle = textGradient; ctx.fillText(title, 0, 0);
     ctx.restore();
   }
-  function drawSkyfallDunk(p, progress) {
-    ctx.fillStyle = "#06100caa"; ctx.fillRect(0, 0, W, H);
-    const spotlight = ctx.createRadialGradient(570, 185, 24, 570, 185, 340);
-    spotlight.addColorStop(0, "#ffe29a38"); spotlight.addColorStop(1, "#ffe29a00");
-    ctx.fillStyle = spotlight; ctx.fillRect(0, 0, W, H);
+  function getStarfallDunkState(progress) {
+    const rise = smoothStep(clamp((progress - .02) / .2, 0, 1));
+    const descent = smoothStep(clamp((progress - .70) / .15, 0, 1));
+    const playerX = 230 + 220 * rise;
+    const playerY = 440 - 330 * rise * (1 - descent);
+    const ballFlight = smoothStep(clamp((progress - STARFALL_BALL_FLIGHT_START) / STARFALL_BALL_FLIGHT_SPAN, 0, 1));
+    const releaseRise = smoothStep(clamp((STARFALL_BALL_FLIGHT_START - .02) / .2, 0, 1));
+    const ballStart = { x: 230 + 220 * releaseRise + 25, y: 440 - 330 * releaseRise - 38 };
+    const boardStrike = { x: 606, y: 137 };
+    const hoop = { x: 570, y: 185 };
+    const heldBall = { x: playerX + 25, y: playerY - 38 };
+    const ball = progress < STARFALL_BALL_FLIGHT_START ? heldBall
+      : progress < STARFALL_BALL_IMPACT_PROGRESS ? getStarfallPathPoint(ballFlight, ballStart, boardStrike, hoop)
+        : getBallDropPosition(hoop, (progress - STARFALL_BALL_IMPACT_PROGRESS) * dunkDuration * STARFALL_BALL_DROP_SPEED, 180, 360, 16,
+          dunkDuration * .64 * 12);
+    return {
+      rise, descent, playerX, playerY, ballFlight, ballStart, boardStrike, hoop, ball,
+      celebrating: progress >= .78,
+      reach: smoothStep(clamp((progress - .06) / .22, 0, 1)),
+      armSwing: Math.sin(progress * Math.PI * 8) * 10 * (1 - descent),
+      followBall: smoothStep(clamp((progress - .22) / .18, 0, 1))
+    };
+  }
+  function getStarfallCameraFocus(state) {
+    const playerFocusY = state.playerY - 42;
+    return {
+      x: state.playerX + (state.ball.x - state.playerX) * state.followBall,
+      y: playerFocusY + (state.ball.y - playerFocusY) * state.followBall
+    };
+  }
+  function drawStarfallDunk(p, progress) {
+    const state = getStarfallDunkState(progress);
+    const { rise, playerX, playerY, ballFlight, ballStart, boardStrike, hoop, ball,
+      celebrating, reach, armSwing } = state;
+    const focus = getStarfallCameraFocus(state);
+    ctx.fillStyle = "#06100cbb"; ctx.fillRect(-400, -400, W + 800, H + 800);
+    const spotlight = ctx.createRadialGradient(focus.x, focus.y, 24, focus.x, focus.y, 340);
+    spotlight.addColorStop(0, "#ffe29a66"); spotlight.addColorStop(1, "#ffe29a00");
+    ctx.fillStyle = spotlight; ctx.fillRect(-400, -400, W + 800, H + 800);
 
     ctx.save();
-    ctx.globalAlpha = .22;
+    ctx.globalAlpha = .3 * (1 - progress * .45) * visualMotionScale;
     ctx.strokeStyle = "#eaf3ff"; ctx.lineWidth = 2;
     for (let i = 0; i < 9; i++) {
-      const x = 70 + i * 78;
-      ctx.beginPath(); ctx.moveTo(x, 58); ctx.lineTo(x - 34, 145 + (i % 3) * 22); ctx.stroke();
+      const x = focus.x - 280 + i * 70;
+      const y = focus.y - 180 + ((i * 43 + progress * 520) % 260);
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 42, y + 58); ctx.stroke();
     }
     ctx.restore();
 
-    const rise = smoothStep(clamp((progress - .08) / .37, 0, 1));
-    const descent = smoothStep(clamp((progress - .7) / .16, 0, 1));
-    const playerX = 230 + 210 * rise;
-    const playerY = 360 - 178 * rise * (1 - descent);
-    const ballFlight = smoothStep(clamp((progress - .33) / .46, 0, 1));
-    const ballStart = { x: 416, y: 187 };
-    const ballControl = { x: 505, y: -26 };
-    const ballEnd = { x: 570, y: 185 };
-    const heldBall = { x: playerX + 25, y: playerY - 38 };
-    const ball = progress < .33
-      ? heldBall : quadraticPoint(ballStart, ballControl, ballEnd, ballFlight);
-    const celebrating = progress >= .87;
-    const reach = smoothStep(clamp((progress - .14) / .34, 0, 1));
-    const armSwing = Math.sin(progress * Math.PI * 6) * 6 * (1 - descent);
+    ctx.strokeStyle = "#493b2d"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-400, 456); ctx.lineTo(W + 400, 456); ctx.stroke();
 
-    if (progress >= .33) {
-      ctx.save();
-      for (let i = 7; i > 0; i--) {
-        const trail = quadraticPoint(ballStart, ballControl, ballEnd, clamp(ballFlight - i * .04, 0, 1));
-        ctx.globalAlpha = (1 - i / 8) * .55;
-        ctx.fillStyle = "#ffb14f";
-        ctx.beginPath(); ctx.arc(trail.x, trail.y, 3 + (1 - i / 8) * 5, 0, Math.PI * 2); ctx.fill();
+    if (progress >= STARFALL_BALL_FLIGHT_START) {
+      if (progress < STARFALL_BALL_IMPACT_PROGRESS) {
+        drawStarfallFlameTrail(ballFlight, ballStart, boardStrike, hoop);
+      } else {
+        const dropTime = (progress - STARFALL_BALL_IMPACT_PROGRESS) * dunkDuration * STARFALL_BALL_DROP_SPEED;
+        const trailStart = Math.max(0, dropTime - .22);
+        const dropTrail = [];
+        for (let i = 0; i <= 12; i++) {
+          const sampleTime = trailStart + (dropTime - trailStart) * i / 12;
+          dropTrail.push(getBallDropPosition(hoop, sampleTime, 180, 360, 16, dunkDuration * .64 * 12));
+        }
+        drawStarfallFlameTrailPoints(dropTrail);
       }
-      const glow = ctx.createRadialGradient(ball.x, ball.y, 2, ball.x, ball.y, 34);
-      glow.addColorStop(0, "#fff3c8cc"); glow.addColorStop(.35, "#ffb14f88"); glow.addColorStop(1, "#ff7d3900");
-      ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.fillRect(ball.x - 36, ball.y - 36, 72, 72);
+      const glow = ctx.createRadialGradient(ball.x, ball.y, 2, ball.x, ball.y, 46);
+      glow.addColorStop(0, "#fff3c8ee"); glow.addColorStop(.35, "#ffb14faa"); glow.addColorStop(1, "#ff7d3900");
+      ctx.save();
+      ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.fillRect(ball.x - 48, ball.y - 48, 96, 96);
       ctx.restore();
     }
 
     ctx.fillStyle = "#18241d66";
-    ctx.beginPath(); ctx.ellipse(playerX + 110 * rise, 398, 31 - 13 * rise, 8, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#18241d"; ctx.lineWidth = 9; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.ellipse(playerX + 110 * rise, 456, 31 - 13 * rise, 8, 0, 0, Math.PI * 2); ctx.fill();
+    const boardImpact = clamp(1 - Math.abs(ballFlight - .72) / .12, 0, 1);
+    if (progress >= .22 && boardImpact > 0) {
+      ctx.save();
+      ctx.globalAlpha = boardImpact * visualMotionScale;
+      ctx.strokeStyle = "#fff2b8"; ctx.lineWidth = 3 + boardImpact * 4;
+      ctx.beginPath(); ctx.arc(boardStrike.x, boardStrike.y, 8 + boardImpact * 24, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#ff9d4a";
+      ctx.beginPath(); ctx.arc(boardStrike.x, boardStrike.y, 4 + boardImpact * 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    const impact = clamp(1 - Math.abs(progress - STARFALL_BALL_IMPACT_PROGRESS) / .2, 0, 1);
+    if (impact > 0) {
+      ctx.save();
+      ctx.globalAlpha = impact * .85 * visualMotionScale;
+      const floorBurst = ctx.createRadialGradient(570, 456, 2, 570, 456, 150);
+      floorBurst.addColorStop(0, "#ffe29a99"); floorBurst.addColorStop(.35, "#ff9d4a55"); floorBurst.addColorStop(1, "#ff9d4a00");
+      ctx.fillStyle = floorBurst; ctx.fillRect(410, 360, 320, 120);
+      ctx.strokeStyle = "#ffd789"; ctx.lineWidth = 8 * impact;
+      ctx.beginPath(); ctx.ellipse(570, 456, 22 + impact * 118, 4 + impact * 20, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "#ff9d4a"; ctx.lineWidth = 3 * impact;
+      ctx.beginPath(); ctx.ellipse(570, 456, 12 + impact * 76, 3 + impact * 12, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 9; ctx.lineCap = "round";
     ctx.beginPath();
     if (celebrating) {
       ctx.moveTo(playerX - 10, playerY - 5); ctx.lineTo(playerX - 29 - armSwing, playerY + 1); ctx.lineTo(playerX - 38 - armSwing, playerY + 15);
@@ -1728,7 +2128,7 @@
       ctx.lineTo(playerX + 27 + reach * 8 + armSwing * .25, playerY - 37 - reach * 15 - armSwing * .25);
     }
     ctx.strokeStyle = "#18241d"; ctx.stroke();
-    ctx.strokeStyle = p.color; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 5; ctx.stroke();
     ctx.lineCap = "butt";
     ctx.fillStyle = p.color; ctx.strokeStyle = "#18241d"; ctx.lineWidth = 3;
     ctx.beginPath();
@@ -1737,34 +2137,95 @@
     ctx.fillStyle = "#17221c"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center";
     ctx.fillText("C", playerX, playerY + 32);
 
-    drawBasketball(ball.x, ball.y, progress < .33 ? 12 : 16, progress * 12);
-    drawDunkImpact(progress, "SKYFALL!");
-    ctx.fillStyle = "#d9e3d7"; ctx.font = "900 14px system-ui"; ctx.textAlign = "center";
-    ctx.fillText("SKYFALL · +2", W / 2, 610);
-    ctx.fillStyle = "#07100d"; ctx.fillRect(0, 0, W, 28); ctx.fillRect(0, H - 28, W, 28);
+    drawBasketball(ball.x, ball.y, progress < .22 ? 12 : 16,
+      ball.rotation === undefined ? progress * 12 : ball.rotation);
+    drawSideViewRimFront();
+    drawDunkImpact(progress, "STARFALL DUNK!");
   }
-  function drawDunkArm(color, shoulder, elbow, hand) {
+  function getStarfallPathPoint(progress, start, boardStrike, hoop) {
+    const turn = .72;
+    const amount = progress < turn
+      ? 1 - Math.pow(1 - clamp(progress / turn, 0, 1), 3)
+      : Math.pow(clamp((progress - turn) / (1 - turn), 0, 1), 2);
+    const from = progress < turn ? start : boardStrike;
+    const to = progress < turn ? boardStrike : hoop;
+    return {
+      x: from.x + (to.x - from.x) * amount,
+      y: from.y + (to.y - from.y) * amount
+    };
+  }
+  function drawStarfallFlameTrail(progress, start, boardStrike, hoop) {
+    if (progress <= 0) return;
+    const tailProgress = Math.max(0, progress - .28);
+    const trailPoints = [];
+    for (let i = 0; i <= 20; i++) {
+      const sample = tailProgress + (progress - tailProgress) * i / 20;
+      trailPoints.push(getStarfallPathPoint(sample, start, boardStrike, hoop));
+    }
+    drawStarfallFlameTrailPoints(trailPoints);
+  }
+  function drawStarfallFlameTrailPoints(points) {
+    if (points.length < 2) return;
+    const tail = points[0], ball = points[points.length - 1];
+    if (Math.hypot(ball.x - tail.x, ball.y - tail.y) < .1) return;
+    ctx.save();
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    points.forEach((point, index) => {
+      if (index === 0) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    });
+    const fire = ctx.createLinearGradient(tail.x, tail.y, ball.x, ball.y);
+    fire.addColorStop(0, "#ef321200"); fire.addColorStop(.35, "#ff4c12dd");
+    fire.addColorStop(.76, "#ff9b22"); fire.addColorStop(1, "#fff3bd");
+    ctx.shadowColor = "#ff3b0a"; ctx.shadowBlur = 25 * visualMotionScale;
+    ctx.strokeStyle = fire; ctx.lineWidth = 28; ctx.stroke();
+    ctx.shadowBlur = 13 * visualMotionScale;
+    ctx.strokeStyle = "#ff8a20cc"; ctx.lineWidth = 15; ctx.stroke();
+    ctx.shadowBlur = 5 * visualMotionScale;
+    ctx.strokeStyle = "#fff0a8"; ctx.lineWidth = 5; ctx.stroke();
+
+    for (let i = 1; i <= 8; i++) {
+      const pointIndex = Math.max(0, points.length - 1 - i * 2);
+      const point = points[pointIndex];
+      const ahead = points[Math.min(points.length - 1, pointIndex + 1)];
+      const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x);
+      const length = (12 + (i % 3) * 4) * (.8 + .2 * Math.sin(performance.now() / 55 + i));
+      const width = 4 + (8 - i) * .7;
+      ctx.save();
+      ctx.translate(point.x, point.y); ctx.rotate(angle);
+      ctx.globalAlpha = (1 - i / 10) * visualMotionScale;
+      const tongue = ctx.createLinearGradient(-length, 0, 0, 0);
+      tongue.addColorStop(0, "#ff3510aa"); tongue.addColorStop(.58, "#ff8c1ccc"); tongue.addColorStop(1, "#fff0a8");
+      ctx.fillStyle = tongue;
+      ctx.beginPath(); ctx.moveTo(0, -width); ctx.lineTo(-length * .5, -width * .48);
+      ctx.lineTo(-length, 0); ctx.lineTo(-length * .5, width * .48); ctx.lineTo(0, width); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function drawDunkArm(shoulder, elbow, hand) {
     ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.strokeStyle = "#18241d"; ctx.lineWidth = 9;
+    ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 9;
     ctx.beginPath(); ctx.moveTo(shoulder.x, shoulder.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(hand.x, hand.y); ctx.stroke();
-    ctx.strokeStyle = color; ctx.lineWidth = 4;
+    ctx.strokeStyle = ARM_COLOR; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(shoulder.x, shoulder.y); ctx.lineTo(elbow.x, elbow.y); ctx.lineTo(hand.x, hand.y); ctx.stroke();
-    ctx.fillStyle = color; ctx.strokeStyle = "#18241d"; ctx.lineWidth = 2;
+    ctx.fillStyle = ARM_COLOR; ctx.strokeStyle = ARM_OUTLINE; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(hand.x, hand.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
   function drawCenterDunk(p) {
     const progress = clamp(dunkElapsed / dunkDuration, 0, 1);
-    if (dunkStyle === "skyfall") {
-      drawSkyfallDunk(p, progress);
+    if (dunkStyle === "starfall") {
+      drawStarfallDunk(p, progress);
       return;
     }
     const gather = smoothStep(clamp(progress / .2, 0, 1));
     const jump = smoothStep(clamp((progress - .18) / .42, 0, 1));
     const landing = smoothStep(clamp((progress - .78) / .18, 0, 1));
-    const jumpHeight = 132 * jump * (1 - landing);
+    const jumpHeight = 195 * jump * (1 - landing);
     const playerX = 430 + 24 * gather + 38 * jump + 8 * landing;
-    const playerY = 366 - jumpHeight;
+    const playerY = 440 - jumpHeight;
     const recovery = smoothStep(clamp((progress - .79) / .14, 0, 1));
     const gatherBall = smoothStep(clamp((progress - .1) / .36, 0, 1));
     const bounce = progress < .2 ? Math.abs(Math.sin(performance.now() / 90)) * 3 : 0;
@@ -1789,11 +2250,12 @@
     };
     const slam = smoothStep(clamp((progress - .56) / .16, 0, 1));
     const bodyTilt = -.1 * jump + .18 * slam + Math.sin(progress * Math.PI * 3) * .035 * (1 - landing);
-    const netDrop = smoothStep(clamp((progress - .72) / .12, 0, 1));
     const ballOrigin = dunkStyle === "windmill" && progress < .22 ? preWindmillBall : ballStart;
     const ballX = windmillActive ? windmillHand.x : ballOrigin.x + (570 - ballOrigin.x) * slam;
-    const ballY = windmillActive ? windmillHand.y : ballOrigin.y + (185 - ballOrigin.y) * slam + 52 * netDrop;
-    const ball = { x: ballX, y: ballY };
+    const ballY = windmillActive ? windmillHand.y : ballOrigin.y + (185 - ballOrigin.y) * slam;
+    const ball = progress <= .72 ? { x: ballX, y: ballY }
+      : getBallDropPosition({ x: 570, y: 185 }, (progress - .72) * dunkDuration, 180, 420, 12,
+        dunkDuration * .72 * 7);
     const grip = { x: ball.x - 4, y: ball.y + 1 };
     const leftShoulder = { x: playerX - 9, y: playerY - 5 };
     const rightShoulder = { x: playerX + 9, y: playerY - 5 };
@@ -1802,7 +2264,7 @@
     const leftElbow = { x: playerX - 21 - sway * .6, y: playerY - 10 - jump * 8 };
 
     ctx.fillStyle = "#18241d66";
-    ctx.beginPath(); ctx.ellipse(playerX + 26 * jump, 398, 31 - 13 * jump, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(playerX + 26 * jump, 456, 31 - 13 * jump, 8, 0, 0, Math.PI * 2); ctx.fill();
     if (windmillActive) {
       ctx.save(); ctx.globalAlpha = .45; ctx.strokeStyle = "#ffb15a"; ctx.lineWidth = 2; ctx.setLineDash([4, 5]);
       ctx.beginPath(); ctx.arc(windmillCenter.x, windmillCenter.y, 34, -Math.PI / 2, windmillAngle); ctx.stroke();
@@ -1812,16 +2274,16 @@
     if (dunkStyle === "oneHanded") {
       const hand = { x: grip.x + (playerX + 24 - grip.x) * recovery, y: grip.y + (playerY - 38 - grip.y) * recovery };
       const elbow = { x: playerX + 17 + jump * 8, y: playerY - 22 - jump * 18 + sway * .35 };
-      drawDunkArm(p.color, leftShoulder, leftElbow, leftHand);
-      drawDunkArm(p.color, rightShoulder, elbow, hand);
+      drawDunkArm(leftShoulder, leftElbow, leftHand);
+      drawDunkArm(rightShoulder, elbow, hand);
     } else if (dunkStyle === "windmill") {
       const hand = { x: grip.x + (playerX + 25 - grip.x) * recovery, y: grip.y + (playerY - 40 - grip.y) * recovery };
       const elbow = {
         x: (rightShoulder.x + hand.x) / 2 + Math.cos(windmillAngle) * 8,
         y: (rightShoulder.y + hand.y) / 2 + Math.sin(windmillAngle) * 8
       };
-      drawDunkArm(p.color, leftShoulder, leftElbow, leftHand);
-      drawDunkArm(p.color, rightShoulder, elbow, hand);
+      drawDunkArm(leftShoulder, leftElbow, leftHand);
+      drawDunkArm(rightShoulder, elbow, hand);
     } else {
       const leftGrip = { x: ball.x - 10, y: ball.y + 3 };
       const rightGrip = { x: ball.x + 10, y: ball.y + 3 };
@@ -1835,8 +2297,8 @@
         x: rightGrip.x + (rightRest.x - rightGrip.x) * recovery,
         y: rightGrip.y + (rightRest.y - rightGrip.y) * recovery
       };
-      drawDunkArm(p.color, leftShoulder, { x: playerX - 20, y: playerY - 25 - jump * 6 }, leftHandTwo);
-      drawDunkArm(p.color, rightShoulder, { x: playerX + 20, y: playerY - 25 - jump * 6 }, rightHandTwo);
+      drawDunkArm(leftShoulder, { x: playerX - 20, y: playerY - 25 - jump * 6 }, leftHandTwo);
+      drawDunkArm(rightShoulder, { x: playerX + 20, y: playerY - 25 - jump * 6 }, rightHandTwo);
     }
 
     ctx.save(); ctx.translate(playerX, playerY); ctx.rotate(bodyTilt);
@@ -1845,7 +2307,8 @@
     ctx.fillStyle = "#17221c"; ctx.font = "bold 10px Inter, system-ui"; ctx.textAlign = "center";
     ctx.fillText("C", 0, 32);
     ctx.restore();
-    drawBasketball(ball.x, ball.y, 12, dunkElapsed * 7);
+    drawBasketball(ball.x, ball.y, 12,
+      ball.rotation === undefined ? dunkElapsed * 7 : ball.rotation);
     drawSideViewRimFront();
     const impactTitle = dunkStyle === "windmill" ? "WINDMILL!"
       : dunkStyle === "oneHanded" ? "ONE-HAND!" : "TWO-HAND!";
@@ -1853,24 +2316,27 @@
     ctx.fillStyle = "#d9e3d7"; ctx.font = "800 14px Inter, system-ui"; ctx.textAlign = "center";
     ctx.fillText(`${impactTitle.replace("!", "")} · +2`, W / 2, 610);
   }
+  // Shooting switches to a side view; normal play stays top-down.
   function drawSideView(viewMode) {
     ctx.clearRect(0, 0, W, H);
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#21352d"); g.addColorStop(.64, "#334b3c"); g.addColorStop(.65, "#b87848"); g.addColorStop(1, "#c98c5d");
+    g.addColorStop(0, "#21352d"); g.addColorStop(.64, "#334b3c"); g.addColorStop(.65, "#eaddc5"); g.addColorStop(1, "#eaddc5");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     if (!(viewMode === "flight" && flightStyle === "three")) {
       ctx.fillStyle = "#d9e3d7"; ctx.font = "800 13px system-ui"; ctx.textAlign = "center";
       const title = viewMode === "shoot" ? "SIDE VIEW · AIM YOUR POWER"
         : viewMode === "steal" ? "DEFENDER STEAL"
-          : viewMode === "dunk" ? dunkStyle === "skyfall" ? "SKYFALL"
+          : viewMode === "dunk" ? dunkStyle === "starfall" ? "STARFALL DUNK"
             : dunkStyle === "windmill" ? "WINDMILL" : dunkStyle === "oneHanded" ? "ONE-HAND" : "TWO-HAND"
             : viewMode === "flight" ? flightStyle === "blocked" ? "YOU GOT DENIED!"
+            : flightStyle === "floater" ? "FLOATER FINISH"
               : flightStyle === "layup" ? "LAYUP FINISH" : "JUMP SHOT"
               : "SHOT IN FLIGHT";
       ctx.fillText(title, W / 2, 45);
     }
-    if (!(viewMode === "flight" && flightStyle === "three")) {
-      ctx.strokeStyle = "#f3d9b8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 456); ctx.lineTo(W, 456); ctx.stroke();
+    if (!(viewMode === "flight" && flightStyle === "three")
+      && !(viewMode === "dunk" && dunkStyle === "starfall")) {
+      ctx.strokeStyle = "#493b2d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 456); ctx.lineTo(W, 456); ctx.stroke();
     }
     if (viewMode === "flight" && flightStyle === "three") {
       drawCinematicThreePointer(team[carrier]);
@@ -1878,9 +2344,21 @@
     }
     if (viewMode === "dunk") {
       const progress = clamp(dunkElapsed / dunkDuration, 0, 1);
-      const shake = clamp(1 - Math.abs(progress - getDunkImpactProgress()) / .12, 0, 1);
+      const starfall = dunkStyle === "starfall";
+      const shake = clamp(1 - Math.abs(progress - getDunkImpactProgress()) / (starfall ? .2 : .12), 0, 1);
       ctx.save();
-      ctx.translate(Math.sin(dunkElapsed * 170) * shake * 7, Math.cos(dunkElapsed * 193) * shake * 4);
+      if (starfall) {
+        const state = getStarfallDunkState(progress);
+        const focus = getStarfallCameraFocus(state);
+        const zoom = 1 + (.12 + (1 - state.followBall) * .1 + shake * .05) * visualMotionScale;
+        const shakeX = Math.sin(dunkElapsed * 170) * shake * 16 * visualMotionScale;
+        const shakeY = Math.cos(dunkElapsed * 193) * shake * 10 * visualMotionScale;
+        ctx.translate(W / 2 - focus.x * zoom + shakeX, H * .42 - focus.y * zoom + shakeY);
+        ctx.scale(zoom, zoom);
+      } else {
+        ctx.translate(Math.sin(dunkElapsed * 170) * shake * 7 * visualMotionScale,
+          Math.cos(dunkElapsed * 193) * shake * 4 * visualMotionScale);
+      }
       drawSideViewHoop();
       drawCenterDunk(team[carrier]);
       ctx.restore();
@@ -1893,6 +2371,7 @@
     }
     if (viewMode === "flight") {
       if (flightStyle === "blocked") drawBlockedShot(team[carrier]);
+      else if (flightStyle === "floater") drawFloaterFlight(team[carrier]);
       else if (flightStyle === "layup") drawLayupFlight(team[carrier]);
       else drawJumpShotFlight(team[carrier]);
       return;
@@ -1910,6 +2389,7 @@
     ctx.fillStyle = "#d9e3d7"; ctx.font = "15px system-ui";
     ctx.fillText("Power changes the arc. Release before the clock runs out.", W / 2, 565);
   }
+  // Pick the view that matches the current part of the play.
   function draw() {
     const viewMode = mode === "paused" ? pausedMode : mode;
     boardEl.classList.toggle("shooting", viewMode === "shoot" || viewMode === "flight" || viewMode === "steal" || viewMode === "dunk");
@@ -1931,6 +2411,7 @@
       }
     }
   }
+  // Keep held keys in one place so movement and special dunk inputs can check them.
   function keyName(e) { return e.key.length === 1 ? e.key.toLowerCase() : e.key; }
   window.addEventListener("keydown", e => {
     const key = keyName(e);
@@ -1943,15 +2424,16 @@
     }
     if (mode === "menu" || mode === "paused") return;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Tab"].includes(e.key)) e.preventDefault();
-    if (e.repeat && ["Tab", "e", "k", " "].includes(key)) return;
+    if (e.repeat && ["Tab", "e", " "].includes(key)) return;
     keys.add(key);
     if (key === "Tab") setTarget();
-    else if (key === "e" || key === "k") passBall();
+    else if (key === "e") passBall();
     else if (key === " " && mode === "play") shoot();
     else if (key === " " && mode === "shoot") releaseShot();
   });
   window.addEventListener("keyup", e => keys.delete(keyName(e)));
   window.addEventListener("blur", () => keys.clear());
+  // Cap the time step after a pause or slow frame so players do not jump across the court.
   function frame(now) {
     const dt = Math.min((now - lastTime) / 1000, .05);
     lastTime = now;
