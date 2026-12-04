@@ -131,7 +131,7 @@
     </div>
     <div class="below">
       <div class="controls"><kbd>WASD</kbd>/<kbd>Arrows</kbd> move &nbsp; <kbd>Shift</kbd> dash &nbsp; <kbd>Tab</kbd> target &nbsp; <kbd>E</kbd> pass &nbsp; <kbd>Space</kbd> shoot</div>
-      <div class="shot-clock backcourt-clock" role="timer" aria-label="Backcourt clock"><span>BACKCOURT</span><strong id="backcourtClock">08</strong></div>
+      <div class="shot-clock backcourt-clock" role="timer" aria-label="Backcourt Clock"><span>BACKCOURT</span><strong id="backcourtClock">08</strong></div>
     </div>
   </section>
 </main>
@@ -148,15 +148,15 @@
       </div>
     </section>
     <section class="menu-panel" id="howToPanel" aria-labelledby="howToTitle" hidden>
-      <div class="eyebrow">Quick playbook · read the floor, make your move</div>
+      <div class="eyebrow">Quick Playbook · Read the play, Make your move</div>
       <h2 id="howToTitle" tabindex="-1">Play Smart</h2>
       <div class="guide-grid">
-        <article class="guide-card"><h3>Make your move</h3><p><strong>WASD / arrows</strong> move; hold <strong>Shift</strong> to dash. Press <strong>Tab</strong> to pick a teammate and <strong>E</strong> to pass. Pass, then cut into open space.</p></article>
+        <article class="guide-card"><h3>Make your move</h3><p><strong>WASD / arrows</strong> move; hold <strong>Shift</strong> to run. Press <strong>Tab</strong> to pick a teammate and <strong>E</strong> to pass. Pass, then cut into open space.</p></article>
         <article class="guide-card"><h3>Finish strong</h3><p>Press <strong>Space</strong> to shoot, then again on the meter. Green is a sure make; yellow is a risk, and a badly mistimed shot may sail wide as an airball. In the paint, layups and high-arc floaters can beat a defender.</p></article>
         <article class="guide-card"><h3>Keep the ball</h3><p>Move across half court in <strong>8 seconds</strong>; shoot within <strong>24</strong>. Stay in bounds; a shot from your own half is a turnover. Moving costs stamina, while resting and completing passes restore it.</p></article>
         <article class="guide-card"><h3>Read the defense</h3><p>Watch the shrinking ring: pass or change pace before pressure builds. Power Forwards and Centers can push paint defenders back for a 1.5-second shot chance; Centers dunk in the blue zone. Use <strong>Pause</strong> or <strong>Esc</strong> to pause, and Exit to Main Menu to restart.</p></article>
       </div>
-      <div class="eyebrow">Five players, five strengths</div>
+      <div class="eyebrow">Five Players, Five Strengths</div>
       <div class="role-grid">
         <article class="role-card role-pg"><div class="role-heading"><span class="role-badge">PG</span><strong>Point Guard</strong></div><p>Starts with the ball and earns extra stamina from completed passes.</p></article>
         <article class="role-card role-sg"><div class="role-heading"><span class="role-badge">SG</span><strong>Shooting Guard</strong></div><p>Best three-point shooter, with a wider timing window from deep.</p></article>
@@ -167,9 +167,9 @@
       <div class="menu-actions"><button class="menu-button secondary" id="backButton" type="button">Back</button><button class="menu-button" id="helpPlayButton" type="button">Play</button></div>
     </section>
     <section class="menu-panel" id="pausePanel" aria-labelledby="pauseTitle" hidden>
-      <div class="eyebrow">Game paused</div>
+      <div class="eyebrow">Game Paused</div>
       <h2 id="pauseTitle" tabindex="-1">Take a breather</h2>
-      <p>The clock and players are paused. Resume when you are ready, or return to the main menu.</p>
+      <p>The clock and players are paused. Resume when you are ready, or return to the Main Menu.</p>
       <div class="menu-actions">
         <button class="menu-button" id="resumeButton" type="button">Resume</button>
         <button class="menu-button secondary" id="exitButton" type="button">Exit to Main Menu</button>
@@ -226,12 +226,12 @@
   const CENTER_DUNK_ZONE = { left: 320, top: 35, right: 440, bottom: 110 };
   const positions = ["PG", "SG", "SF", "PF", "C"];
   const TEAM_BLUE = "#2e6f9e";
-  // Court positions are canvas pixels; y gets smaller as players move toward the basket.
+  // Court positions are canvas pixels; y-value gets smaller when player moves towards the basket. (Increasing SUCCESS RATE of shot...)
   const basketballTips = [
     "TIP · Don't hog the ball—pass when defense shifts.",
-    "TIP · Pass then cut: moving without the ball creates a return lane.",
-    "TIP · Keep spacing; crowded teammates close driving and passing lanes.",
-    "TIP · Save your dash for an advantage; movement also drains stamina.",
+    "TIP · Pass then cut: moving without the ball is also important.",
+    "TIP · Check your spacing; crowded teammates can also close driving and passing lanes.",
+    "TIP · Save your dash for an advantage; moving also drains your stamina.",
     "TIP · Choose an open shot over a contested one."
   ];
   const lanes = [{ x: -125, y: -35 }, { x: -165, y: -85 }, { x: 165, y: -85 }, { x: -95, y: -155 }, { x: 95, y: -155 }];
